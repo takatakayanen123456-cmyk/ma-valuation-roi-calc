@@ -1,0 +1,3166 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M&amp;A・事業買収「適正価格＆投資回収」即断シミュレータ v2 | Small Business Valuation &amp; Deal ROI Calc</title>
+  <meta name="description" content="小規模M&Aの適正価格シミュレーション、個人M&Aの借入返済DSCR計算、事業買収の投資回収期間・ROI、事業売却の手残り金額・税金逆算、店舗買収やEC事業のマルチプル相場をブラウザ完結・オフラインで即断できる無料シミュレータ。">
+  <!-- Google AdSense Verification / Script Slot (ca-pub-8713063737815422) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f3d68;
+      --primary-light: #1d5fa3;
+      --primary-bg: #eef5fc;
+      --accent: #0d9488;
+      --accent-bg: #e6f7f5;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* AdSense Slot (Hidden before live ad code activation to comply with AdSense policy) */
+    .ad-slot {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      margin: 16px auto;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ad-slot.active {
+      display: block;
+    }
+
+    /* Top Disclaimer Bar */
+    .disclaimer-bar {
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 6px 12px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 16px;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-controls select,
+    .header-controls button {
+      min-height: 44px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 10px;
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .header-controls select option {
+      color: #1e293b;
+      background: #ffffff;
+    }
+    .btn-mask.active {
+      background: #f59e0b;
+      color: #1e293b;
+      font-weight: 700;
+      border-color: #f59e0b;
+    }
+
+    /* Sticky Summary Bar */
+    .sticky-summary {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .sticky-item-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sticky-item-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Mode Tabs & Global Settings */
+    .top-bar-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-tab {
+      min-height: 48px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+    .unit-currency-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 8px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(29, 95, 163, 0.15);
+    }
+    .real-preview {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    /* Presets */
+    .preset-section {
+      margin-bottom: 14px;
+      padding: 10px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+    .preset-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .preset-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .preset-btn {
+      min-height: 48px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border: 1px solid var(--primary-light);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--primary);
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .preset-btn:active {
+      background: var(--primary-bg);
+    }
+
+    /* Cards & Layout */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* KPI Result Boxes */
+    .kpi-hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .kpi-hero-label {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .kpi-hero-val {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 4px 0;
+      word-break: break-all;
+    }
+    .kpi-hero-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .kpi-box-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-box-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--accent-bg); color: var(--accent); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* Stress Test Box */
+    .stress-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .stress-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .stress-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    /* Pure SVG Chart Box */
+    .chart-box {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .chart-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Accordion */
+    details.calc-accordion {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      margin-bottom: 12px;
+    }
+    details.calc-accordion summary {
+      min-height: 48px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .accordion-body {
+      padding: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      background: var(--surface-alt);
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .breakdown-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+    }
+
+    /* Action Buttons */
+    .btn-primary, .btn-secondary, .btn-accent, .btn-danger-outline {
+      width: 100%;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 10px 14px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger-outline { background: #ffffff; color: var(--danger); border: 1px solid var(--danger); min-height: 44px; font-size: 13px; }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Inline Disclaimer */
+    .result-disclaimer {
+      margin-top: 12px;
+      padding: 10px;
+      background: #f1f5f9;
+      border-left: 3px solid #64748b;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-radius: 4px;
+    }
+
+    /* Saved Deals & Comparison Matrix */
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .view-tab {
+      flex: 1;
+      min-height: 48px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .view-tab.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .deal-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+    }
+    .deal-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .deal-card-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .deal-card-meta {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .deal-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Matrix Table */
+    .scroll-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-bottom: 6px;
+      text-align: right;
+    }
+    .matrix-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 13px;
+    }
+    table.matrix-table th,
+    table.matrix-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      text-align: right;
+      white-space: nowrap;
+    }
+    table.matrix-table th:first-child,
+    table.matrix-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #f1f5f9;
+      text-align: left;
+      font-weight: 700;
+      color: var(--text);
+      border-right: 2px solid #cbd5e1;
+    }
+    table.matrix-table thead th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+    }
+    table.matrix-table thead th:first-child {
+      background: #0a2b4a;
+      color: #ffffff;
+    }
+    td.best-cell {
+      background-color: #dcfce7 !important;
+      color: #166534;
+      font-weight: 800;
+    }
+
+    /* SEO Article & FAQ Section */
+    .seo-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-top: 20px;
+    }
+    .seo-section h2 {
+      font-size: 19px;
+      color: var(--primary);
+      margin: 18px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    .seo-section h2:first-child {
+      margin-top: 0;
+    }
+    .seo-section h3 {
+      font-size: 16px;
+      color: var(--text);
+      margin: 14px 0 6px;
+    }
+    .seo-section p, .seo-section li {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .seo-section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 16px;
+      margin-top: 28px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .bookmark-guide {
+      background: rgba(255,255,255,0.08);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      color: #f8fafc;
+      font-size: 13px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      color: #38bdf8;
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Masking */
+    body.masked .maskable {
+      filter: blur(6px);
+      user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .unit-currency-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .unit-currency-row .field-group:last-child {
+        grid-column: span 2;
+      }
+      .sticky-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .preset-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Legal Disclaimer Bar -->
+  <div class="disclaimer-bar" data-i18n="top_disclaimer">
+    ※本ツールの算出結果（適正価格・DSCR・回収期間・グラフ等）は入力値に基づく参考目安であり、正確性や将来の収益を保証するものではありません。投資・契約の最終判断はご自身の責任で行ってください。
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title" data-i18n="app_title">M&amp;A・事業買収「適正価格＆投資回収」即断シミュレータ v2</h1>
+        <p class="brand-sub" data-i18n="app_subtitle">小規模M&amp;Aの適正価格・借入返済DSCR・投資回収期間・事業売却手残りを即算</p>
+      </div>
+      <div class="header-controls">
+        <button type="button" id="btnMaskToggle" class="btn-mask" onclick="toggleMask()" data-i18n="btn_mask">👁️ 伏せ字: OFF</button>
+        <button type="button" onclick="shareApp()" data-i18n="btn_share_header">🔗 紹介する</button>
+        <select id="langSelect" aria-label="Language" onchange="changeLanguage(this.value)">
+          <option value="auto">🌐 AUTO</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="zh">🇨🇳 简体中文</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="de">🇩🇪 Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Summary Bar -->
+  <div class="sticky-summary">
+    <div class="sticky-inner">
+      <div>
+        <div class="sticky-item-label" id="stickyLabel1" data-i18n="sticky_b_1">適正事業価値</div>
+        <div class="sticky-item-val maskable" id="stickyVal1">-</div>
+      </div>
+      <div>
+        <div class="sticky-item-label" id="stickyLabel2" data-i18n="sticky_b_2">総投資額</div>
+        <div class="sticky-item-val maskable" id="stickyVal2">-</div>
+      </div>
+      <div>
+        <div class="sticky-item-label" id="stickyLabel3" data-i18n="sticky_b_3">投資回収期間</div>
+        <div class="sticky-item-val" id="stickyVal3">-</div>
+      </div>
+      <div>
+        <div class="sticky-item-label" id="stickyLabel4" data-i18n="sticky_b_4">返済余裕度(DSCR)</div>
+        <div class="sticky-item-val" id="stickyVal4">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AdSense Slot 1 (Hidden until live ad code is activated) -->
+  <div class="ad-slot" id="adSlotTop"></div>
+
+  <main>
+    <!-- Mode & Unit Controls -->
+    <section class="top-bar-card">
+      <div class="mode-tabs">
+        <button type="button" id="tabBuyer" class="mode-tab active" onclick="switchMode('buyer')" data-i18n="mode_buyer">🏢 買い手モード（買収・投資回収）</button>
+        <button type="button" id="tabSeller" class="mode-tab" onclick="switchMode('seller')" data-i18n="mode_seller">🤝 売り手モード（売却手残り逆算）</button>
+      </div>
+      <div class="unit-currency-row">
+        <div class="field-group">
+          <label for="currencySelect" data-i18n="lbl_currency">通貨</label>
+          <select id="currencySelect" onchange="onInputChanged()">
+            <option value="JPY">JPY (¥)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="KRW">KRW (₩)</option>
+            <option value="CNY">CNY (¥)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="unitSelect" data-i18n="lbl_unit">入力単位</label>
+          <select id="unitSelect" onchange="onInputChanged()">
+            <option value="1" data-i18n="unit_1">× 1（そのまま）</option>
+            <option value="1000" data-i18n="unit_1000">× 1,000（千円）</option>
+            <option value="10000" selected data-i18n="unit_10000">× 10,000（万円）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="dealName" data-i18n="lbl_deal_name">案件名（メモ・比較用）</label>
+          <input type="text" id="dealName" onfocus="this.select()" oninput="onInputChanged()" data-i18n-placeholder="ph_deal_name" placeholder="例：駅近カフェA社 / EC事業B">
+        </div>
+      </div>
+    </section>
+
+    <!-- BUYER MODE SECTION -->
+    <div id="buyerSection" class="sim-grid">
+      <!-- Buyer Inputs -->
+      <section class="card">
+        <h2 class="card-title" data-i18n="b_input_title">📥 買収条件・財務データ入力</h2>
+
+        <!-- Industry Presets with Confirm -->
+        <div class="preset-section">
+          <div class="preset-title" data-i18n="preset_heading">⚡ 業種別クイックプリセット（相場マルチプル等を自動セット）</div>
+          <div class="preset-buttons">
+            <button type="button" class="preset-btn" onclick="applyPreset('retail')" data-i18n="preset_retail">🏪 店舗・飲食 (2.0x)</button>
+            <button type="button" class="preset-btn" onclick="applyPreset('ec')" data-i18n="preset_ec">🛒 EC・Web (2.5x)</button>
+            <button type="button" class="preset-btn" onclick="applyPreset('saas')" data-i18n="preset_saas">🏢 安定BtoB・SaaS (3.8x)</button>
+          </div>
+        </div>
+
+        <div class="form-stack">
+          <div class="field-group">
+            <label for="bProfit" data-i18n="b_lbl_profit">年間営業利益 または SDE（オーナー報酬込利益）</label>
+            <input type="number" id="bProfit" value="1200" step="any" onfocus="this.select()" oninput="onInputChanged()">
+            <div class="real-preview maskable" id="prev_bProfit"></div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bMultiple" data-i18n="b_lbl_multiple">評価マルチプル（倍率）</label>
+              <input type="number" id="bMultiple" value="2.5" step="0.1" onfocus="this.select()" oninput="onInputChanged()">
+            </div>
+            <div class="field-group">
+              <label for="bNetDebt" data-i18n="b_lbl_netdebt">純有利子負債（借入 − 現預金）</label>
+              <input type="number" id="bNetDebt" value="0" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_bNetDebt"></div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bInitCost" data-i18n="b_lbl_init_cost">買収時初期諸費用（仲介・DD等）</label>
+              <input type="number" id="bInitCost" value="300" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_bInitCost"></div>
+            </div>
+            <div class="field-group">
+              <label for="bWorkingCap" data-i18n="b_lbl_working_cap">初期運転資金（引継ぎ後確保キャッシュ）</label>
+              <input type="number" id="bWorkingCap" value="200" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_bWorkingCap"></div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bDepr" data-i18n="b_lbl_depr">年間減価償却費（非資金費用）</label>
+              <input type="number" id="bDepr" value="150" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_bDepr"></div>
+            </div>
+            <div class="field-group">
+              <label for="bCapex" data-i18n="b_lbl_capex">年間維持設備投資（CAPEX）</label>
+              <input type="number" id="bCapex" value="100" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_bCapex"></div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bTaxRate" data-i18n="b_lbl_tax">実効税率（%）</label>
+              <input type="number" id="bTaxRate" value="30" step="1" onfocus="this.select()" oninput="onInputChanged()">
+            </div>
+            <div class="field-group">
+              <label for="bLoanAmount" data-i18n="b_lbl_loan">M&amp;A買収借入額（融資調達額）</label>
+              <input type="number" id="bLoanAmount" value="2000" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_bLoanAmount"></div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bInterestRate" data-i18n="b_lbl_rate">借入金利（年利 %）</label>
+              <input type="number" id="bInterestRate" value="2.5" step="0.1" onfocus="this.select()" oninput="onInputChanged()">
+            </div>
+            <div class="field-group">
+              <label for="bLoanYears" data-i18n="b_lbl_years">返済期間（年）</label>
+              <input type="number" id="bLoanYears" value="7" step="1" min="1" max="30" onfocus="this.select()" oninput="onInputChanged()">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buyer Results -->
+      <section class="card">
+        <h2 class="card-title" data-i18n="b_res_title">📊 買収シミュレーション結果</h2>
+
+        <div class="kpi-hero">
+          <div class="kpi-hero-label" data-i18n="b_res_ev">適正事業価値（株式価値目安）</div>
+          <div class="kpi-hero-val maskable" id="resBuyerEV">-</div>
+          <div class="kpi-hero-sub maskable" id="resBuyerTotalInv">-</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="b_res_payback">投資回収期間（総投資ベース）</div>
+            <div class="kpi-box-val" id="resBuyerPayback">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="b_res_roi">初年度ROI（対総投資額）</div>
+            <div class="kpi-box-val" id="resBuyerROI">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="b_res_cf_debt">返済期間中 年間手残りCF</div>
+            <div class="kpi-box-val maskable" id="resBuyerCFDebt">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="b_res_cf_free">完済後 年間フリーCF</div>
+            <div class="kpi-box-val maskable" id="resBuyerCFFree">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="b_res_dscr">返済余裕度（DSCR）</div>
+            <div class="kpi-box-val" id="resBuyerDSCR">-</div>
+            <div id="resBuyerDSCRBadge"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="b_res_equity">自己資金必要額（総投資−借入）</div>
+            <div class="kpi-box-val maskable" id="resBuyerEquity">-</div>
+          </div>
+        </div>
+
+        <!-- Stress Test Box -->
+        <div class="stress-box">
+          <div class="stress-title" data-i18n="b_stress_title">⚠️ ストレス検証（利益 -20% ＆ 金利 +2.0% 悪化時）</div>
+          <div class="stress-grid">
+            <div>
+              <span data-i18n="b_stress_dscr">悪化時 DSCR:</span>
+              <strong id="resStressDSCR">-</strong>
+            </div>
+            <div>
+              <span data-i18n="b_stress_cf">悪化時 年間CF:</span>
+              <strong class="maskable" id="resStressCF">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-Year Cumulative Cashflow Pure SVG Chart -->
+        <div class="chart-box">
+          <div class="chart-header">
+            <span class="chart-title" data-i18n="chart_title">📈 10年間 累積手残りCF＆投資回収ライン</span>
+            <div class="chart-badges">
+              <span class="badge badge-ok" id="chartPaybackBadge">-</span>
+              <span class="badge badge-warn" id="chartPostDebtBadge">-</span>
+            </div>
+          </div>
+          <div class="svg-wrap" id="cfSvgContainer"></div>
+        </div>
+
+        <!-- Calculation Breakdown Accordion -->
+        <details class="calc-accordion">
+          <summary data-i18n="acc_summary">▶ 計算式・キャッシュフロー内訳を見る</summary>
+          <div class="accordion-body" id="calcBreakdownBody"></div>
+        </details>
+
+        <!-- Action Buttons -->
+        <div class="btn-stack">
+          <button type="button" class="btn-primary" onclick="saveCurrentDeal()" data-i18n="btn_save_deal">💾 この買収案件を保存して比較リストへ追加</button>
+          <div class="btn-row-2">
+            <button type="button" class="btn-secondary" onclick="copyDealSummary()" data-i18n="btn_copy_summary">📄 案件サマリーシートをコピー</button>
+            <button type="button" class="btn-secondary" onclick="shareApp()" data-i18n="btn_share_result">🔗 知人・仲間に紹介する</button>
+          </div>
+        </div>
+
+        <div class="result-disclaimer" data-i18n="result_disclaimer">
+          ※免責事項：表示される適正事業価値・回収期間・DSCR・ストレス検証結果・グラフは入力条件に基づく概算シミュレーションです。実際のM&amp;A契約や融資審査の成否・将来収益を保証するものではありません。
+        </div>
+      </section>
+    </div>
+
+    <!-- SELLER MODE SECTION -->
+    <div id="sellerSection" class="sim-grid" style="display:none;">
+      <!-- Seller Inputs -->
+      <section class="card">
+        <h2 class="card-title" data-i18n="s_input_title">📤 事業売却条件・手残り逆算入力</h2>
+        <div class="form-stack">
+          <div class="field-group">
+            <label for="sAskPrice" data-i18n="s_lbl_price">希望売却価格（譲渡対価）</label>
+            <input type="number" id="sAskPrice" value="3500" step="any" onfocus="this.select()" oninput="onInputChanged()">
+            <div class="real-preview maskable" id="prev_sAskPrice"></div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="sProfit" data-i18n="s_lbl_profit">直近 年間営業利益 / SDE</label>
+              <input type="number" id="sProfit" value="1000" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_sProfit"></div>
+            </div>
+            <div class="field-group">
+              <label for="sDebtRepay" data-i18n="s_lbl_debt">売却時に完済する既存借入金</label>
+              <input type="number" id="sDebtRepay" value="500" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_sDebtRepay"></div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="sBrokerFeeRate" data-i18n="s_lbl_fee_rate">M&amp;A仲介手数料率（%）</label>
+              <input type="number" id="sBrokerFeeRate" value="5.0" step="0.5" onfocus="this.select()" oninput="onInputChanged()">
+            </div>
+            <div class="field-group">
+              <label for="sCostBasis" data-i18n="s_lbl_basis">取得費・資本金等の簿価（控除額）</label>
+              <input type="number" id="sCostBasis" value="300" step="any" onfocus="this.select()" oninput="onInputChanged()">
+              <div class="real-preview maskable" id="prev_sCostBasis"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="sCapGainTaxRate" data-i18n="s_lbl_tax">譲渡所得税・住民税等の税率（%）</label>
+            <input type="number" id="sCapGainTaxRate" value="20.315" step="0.1" onfocus="this.select()" oninput="onInputChanged()">
+          </div>
+        </div>
+      </section>
+
+      <!-- Seller Results -->
+      <section class="card">
+        <h2 class="card-title" data-i18n="s_res_title">💰 売却手残り金額・相場チェック結果</h2>
+
+        <div class="kpi-hero" style="background: linear-gradient(135deg, #0d9488, #0f766e);">
+          <div class="kpi-hero-label" data-i18n="s_res_net">税金・手数料・借入完済後の最終手残り額</div>
+          <div class="kpi-hero-val maskable" id="resSellerNet">-</div>
+          <div class="kpi-hero-sub" id="resSellerNetRatio">-</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="s_res_mult">実質売却マルチプル（倍率）</div>
+            <div class="kpi-box-val" id="resSellerMult">-</div>
+            <div id="resSellerMultBadge"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="s_res_fee">仲介手数料（概算）</div>
+            <div class="kpi-box-val maskable" id="resSellerFee">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="s_res_tax">譲渡所得税等（概算）</div>
+            <div class="kpi-box-val maskable" id="resSellerTax">-</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label" data-i18n="s_res_debt">既存借入完済充当額</div>
+            <div class="kpi-box-val maskable" id="resSellerDebt">-</div>
+          </div>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" class="btn-accent" onclick="transferSellerToBuyer()" data-i18n="btn_transfer_to_buyer">🔄 この希望売却価格で買い手側の回収・DSCRを検証</button>
+          <button type="button" class="btn-secondary" onclick="copySellerSummary()" data-i18n="btn_copy_seller">📄 売却手残り試算シートをコピー</button>
+        </div>
+
+        <div class="result-disclaimer" data-i18n="result_disclaimer">
+          ※免責事項：表示される適正事業価値・回収期間・DSCR・ストレス検証結果・グラフは入力条件に基づく概算シミュレーションです。実際のM&amp;A契約や融資審査の成否・将来収益を保証するものではありません。
+        </div>
+      </section>
+    </div>
+
+    <!-- SAVED DEALS & COMPARISON MATRIX SECTION -->
+    <section class="card" id="savedSection">
+      <h2 class="card-title">
+        <span data-i18n="saved_title">📁 保存済み案件リスト ＆ 横並び比較マトリクス</span>
+        <span class="badge badge-ok" id="savedCountBadge">0</span>
+      </h2>
+
+      <div class="view-tabs">
+        <button type="button" id="viewListBtn" class="view-tab active" onclick="switchSavedView('list')" data-i18n="view_list">📋 リスト表示</button>
+        <button type="button" id="viewMatrixBtn" class="view-tab" onclick="switchSavedView('matrix')" data-i18n="view_matrix">📊 横並び比較テーブル</button>
+      </div>
+
+      <!-- List View -->
+      <div id="savedListView"></div>
+
+      <!-- Matrix View -->
+      <div id="savedMatrixView" style="display:none;">
+        <div class="scroll-hint" data-i18n="matrix_scroll_hint">↔ 左右にスクロールして比較</div>
+        <div class="matrix-wrapper" id="matrixTableContainer"></div>
+      </div>
+
+      <!-- JSON Export / Import -->
+      <div class="btn-row-2" style="margin-top: 12px;">
+        <button type="button" class="btn-secondary" onclick="exportDealsJSON()" data-i18n="btn_export_json">⬇️ JSON書き出し</button>
+        <button type="button" class="btn-secondary" onclick="document.getElementById('jsonFileInput').click()" data-i18n="btn_import_json">⬆️ JSON読み込み</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" onchange="importDealsJSON(event)">
+      </div>
+    </section>
+
+    <!-- AdSense Slot 2 (Directly below saved comparison list, before SEO article) -->
+    <div class="ad-slot" id="adSlotMiddle"></div>
+
+    <!-- SEO Article & FAQ Section (100% i18n linked) -->
+    <article class="seo-section">
+      <h2 data-i18n="seo_h2_1">小規模M&amp;Aの適正価格シミュレーションと投資回収期間・DSCRの計算方法</h2>
+      <p data-i18n="seo_p_1">
+        小規模M&amp;Aや個人M&amp;A（ETA・マイクロPE）で失敗を防ぐ最大の鍵は、売り手の希望価格に流されず「営業利益（またはSDE：オーナー報酬込み利益）の何年分で元が取れるか」を客観的に数値化することです。本ツールは、店舗買収・ECサイト買収・BtoB事業承継における適正事業価値の算出から、金融機関が重視する借入返済余裕度（DSCR）、さらに初期運転資金を含めた実質的な投資回収期間・ROIまでをブラウザ上で即座にシミュレーションできます。
+      </p>
+
+      <h3 data-i18n="seo_h3_1">1. 業種別の営業利益マルチプル相場（倍率の目安）</h3>
+      <ul>
+        <li data-i18n="seo_li_1">店舗・飲食・サロン買収（1.5倍〜2.5倍）：立地やスタッフの定着率、設備の老朽化リスクがあるため、年買法（営業利益の2年前後）が標準的な目安となります。</li>
+        <li data-i18n="seo_li_2">EC・Webメディア・コンテンツ事業（2.0倍〜3.0倍）：固定費が低く利益率が高い一方、広告単価やアルゴリズム変動を考慮し2.5倍前後で評価されるケースが多く見られます。</li>
+        <li data-i18n="seo_li_3">安定BtoB・SaaS・継続課金モデル（3.0倍〜5.0倍）：解約率が低く売上の再現性が高い事業は、高いマルチプルでも長期的な投資回収が見込めます。</li>
+      </ul>
+
+      <h3 data-i18n="seo_h3_2">2. 金融機関の融資審査で最重要となる「DSCR（元利金返済カバー率）」とは？</h3>
+      <p data-i18n="seo_p_2">
+        個人M&amp;AやSBAローン等の事業買収融資では、DSCR（Debt Service Coverage Ratio）＝ 返済原資キャッシュフロー ÷ 年間元利返済額 が厳しくチェックされます。一般的にDSCRが1.2倍以上あれば安全圏とされ、1.0倍を下回ると本業の利益だけでは借入返済ができず自己資金の持ち出しが発生する危険水準となります。本シミュレータでは「利益20%減少＆金利2%上昇」のストレス検証も同時に行えるため、銀行融資面談前の事前チェックに最適です。
+      </p>
+
+      <h3 data-i18n="seo_h3_3">3. 事業売却の手残り金額・税金逆算のポイント</h3>
+      <p data-i18n="seo_p_3">
+        売り手モードでは、希望売却価格からM&amp;A仲介手数料、既存借入金の完済額、株式譲渡益にかかる税金（日本の個人株主の場合は約20.315%）を差し引いた「最終手残りキャッシュ」を逆算できます。さらにワンタップで買い手モードへ価格を転送できるため、「この売却価格で買い手は本当に投資回収できるのか？」という交渉の着地点を瞬時に検証できます。
+      </p>
+
+      <h2 data-i18n="faq_h2">よくある質問（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q1">Q1. 入力した財務データや案件情報は外部サーバーに送信されますか？</div>
+        <p data-i18n="faq_a1">いいえ、一切送信されません。すべての計算処理とデータ保存はお使いのブラウザ内（LocalStorage）のみで完結します。オフライン環境でも動作し、機密性の高いM&amp;A案件の試算も安心して行えます。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q2">Q2. なぜ買収価格だけでなく「初期運転資金」を総投資額に含めるのですか？</div>
+        <p data-i18n="faq_a2">事業引継ぎ直後は、仕入代金の支払いや売掛金の回収サイト、販促費などで手元キャッシュが一時的に減少します。買収対価と仲介手数料に加えて初期運転資金を総投資額に織り込むことで、資金ショートを防ぐ現実的な投資回収期間を算出できます。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q3">Q3. 商談中に画面を見せる際、金額を隠すことはできますか？</div>
+        <p data-i18n="faq_a3">画面右上の「伏せ字」ボタンをタップすると、金額部分にぼかし（モザイク）がかかり、利回りやDSCRなどの比率指標だけを表示したまま商談や画面共有を行えます。</p>
+      </div>
+    </article>
+
+    <!-- AdSense Slot 3 (End of SEO article & FAQ section) -->
+    <div class="ad-slot" id="adSlotBottom"></div>
+  </main>
+<!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="bookmark-guide" data-i18n="bookmark_guide">
+        📌 商談や融資面談ですぐ開けるよう、スマホの「ホーム画面に追加」またはブラウザの「ブックマーク登録」をおすすめします。
+      </div>
+      <div class="footer-links">
+        <a href="./privacy.html" data-i18n="privacy_link">プライバシーポリシー・免責事項</a>
+        <a href="javascript:void(0)" onclick="shareApp()" data-i18n="footer_share">知人・同僚にこのツールを紹介する</a>
+      </div>
+      <p style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;" data-i18n="footer_disclaimer">
+        【利用規約・法的免責事項】当サイト「M&amp;A・事業買収『適正価格＆投資回収』即断シミュレータ v2」が提供するすべての計算結果・グラフ・解説情報は、入力値に基づく一般的な参考目安であり、正確性・完全性・将来の収益性・融資審査の通過を保証するものではありません。税務・法務・財務デューデリジェンスについては必ず公認会計士・税理士・弁護士等の専門家にご相談ください。当サイトの利用により生じたいかなる損害についても運営者は一切の責任を負いません。
+      </p>
+      <p style="font-size: 12px; color: #64748b;">
+        &copy; 2026 Small Business Valuation &amp; Deal ROI Calc | Contact: kasimayu@orion.ocn.ne.jp
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-LANGUAGE DICTIONARY (8 LANGUAGES: ja, en, zh, ko, es, pt, fr, de)
+    // =========================================================================
+    const translations = {
+      ja: {
+        top_disclaimer: "※本ツールの算出結果（適正価格・DSCR・回収期間・グラフ等）は入力値に基づく参考目安であり、正確性や将来の収益を保証するものではありません。投資・契約の最終判断はご自身の責任で行ってください。",
+        app_title: "M&A・事業買収「適正価格＆投資回収」即断シミュレータ v2",
+        app_subtitle: "小規模M&Aの適正価格・借入返済DSCR・投資回収期間・事業売却手残りを即算",
+        btn_mask: "👁️ 伏せ字: OFF",
+        btn_mask_on: "🙈 伏せ字: ON",
+        btn_share_header: "🔗 紹介する",
+        sticky_b_1: "適正事業価値",
+        sticky_b_2: "総投資額",
+        sticky_b_3: "投資回収期間",
+        sticky_b_4: "返済余裕度(DSCR)",
+        sticky_s_1: "希望売却価格",
+        sticky_s_2: "最終手残り額",
+        sticky_s_3: "実質マルチプル",
+        sticky_s_4: "手残り率",
+        mode_buyer: "🏢 買い手モード（買収・投資回収）",
+        mode_seller: "🤝 売り手モード（売却手残り逆算）",
+        lbl_currency: "通貨",
+        lbl_unit: "入力単位",
+        unit_1: "× 1（そのまま）",
+        unit_1000: "× 1,000（千円）",
+        unit_10000: "× 10,000（万円）",
+        lbl_deal_name: "案件名（メモ・比較用）",
+        ph_deal_name: "例：駅近カフェA社 / EC事業B",
+        b_input_title: "📥 買収条件・財務データ入力",
+        preset_heading: "⚡ 業種別クイックプリセット（相場マルチプル等を自動セット）",
+        preset_retail: "🏪 店舗・飲食 (2.0x)",
+        preset_ec: "🛒 EC・Web (2.5x)",
+        preset_saas: "🏢 安定BtoB・SaaS (3.8x)",
+        confirm_preset: "現在の入力数値を上書きして、選択した業種プリセットの目安値をセットしますか？",
+        toast_preset_applied: "業種プリセットを適用しました",
+        b_lbl_profit: "年間営業利益 または SDE（オーナー報酬込利益）",
+        b_lbl_multiple: "評価マルチプル（倍率）",
+        b_lbl_netdebt: "純有利子負債（借入 − 現預金）",
+        b_lbl_init_cost: "買収時初期諸費用（仲介・DD等）",
+        b_lbl_working_cap: "初期運転資金（引継ぎ後確保キャッシュ）",
+        b_lbl_depr: "年間減価償却費（非資金費用）",
+        b_lbl_capex: "年間維持設備投資（CAPEX）",
+        b_lbl_tax: "実効税率（%）",
+        b_lbl_loan: "M&A買収借入額（融資調達額）",
+        b_lbl_rate: "借入金利（年利 %）",
+        b_lbl_years: "返済期間（年）",
+        b_res_title: "📊 買収シミュレーション結果",
+        b_res_ev: "適正事業価値（株式価値目安）",
+        b_res_total_inv_prefix: "総投資額（事業価値＋初期諸費用＋初期運転資金）: ",
+        b_res_payback: "投資回収期間（総投資ベース）",
+        b_res_roi: "初年度ROI（対総投資額）",
+        b_res_cf_debt: "返済期間中 年間手残りCF",
+        b_res_cf_free: "完済後 年間フリーCF",
+        b_res_dscr: "返済余裕度（DSCR）",
+        b_res_equity: "自己資金必要額（総投資−借入）",
+        dscr_safe: "安全圏 (1.2x以上)",
+        dscr_warn: "注意圏 (1.0x〜1.19x)",
+        dscr_danger: "危険・赤字 (1.0x未満)",
+        dscr_nodebt: "無借金 (返済なし)",
+        b_stress_title: "⚠️ ストレス検証（利益 -20% ＆ 金利 +2.0% 悪化時）",
+        b_stress_dscr: "悪化時 DSCR:",
+        b_stress_cf: "悪化時 年間CF:",
+        chart_title: "📈 10年間 累積手残りCF＆投資回収ライン",
+        chart_payback_yr: "{y}年目で回収達成",
+        chart_payback_over: "10年超（要条件見直し）",
+        chart_post_debt: "完済後CF急増 (+{pct}%)",
+        chart_breakeven_lbl: "総投資回収ライン",
+        acc_summary: "▶ 計算式・キャッシュフロー内訳を見る",
+        bd_profit: "① 年間営業利益 / SDE",
+        bd_tax: "② 法人税等（実効税率控除）",
+        bd_depr: "③ 減価償却費（＋加算）",
+        bd_capex: "④ 維持設備投資 CAPEX（−控除）",
+        bd_ocf: "⑤ 返済前営業キャッシュフロー（返済原資）",
+        bd_debt_service: "⑥ 年間元利返済額（元本＋利息）",
+        bd_net_cf: "⑦ 返済期間中 年間手残りCF（⑤ − ⑥）",
+        btn_save_deal: "💾 この買収案件を保存して比較リストへ追加",
+        btn_copy_summary: "📄 案件サマリーシートをコピー",
+        btn_share_result: "🔗 知人・仲間に紹介する",
+        result_disclaimer: "※免責事項：表示される適正事業価値・回収期間・DSCR・ストレス検証結果・グラフは入力条件に基づく概算シミュレーションです。実際のM&A契約や融資審査の成否・将来収益を保証するものではありません。",
+        s_input_title: "📤 事業売却条件・手残り逆算入力",
+        s_lbl_price: "希望売却価格（譲渡対価）",
+        s_lbl_profit: "直近 年間営業利益 / SDE",
+        s_lbl_debt: "売却時に完済する既存借入金",
+        s_lbl_fee_rate: "M&A仲介手数料率（%）",
+        s_lbl_basis: "取得費・資本金等の簿価（控除額）",
+        s_lbl_tax: "譲渡所得税・住民税等の税率（%）",
+        s_res_title: "💰 売却手残り金額・相場チェック結果",
+        s_res_net: "税金・手数料・借入完済後の最終手残り額",
+        s_res_net_ratio: "希望売却価格に対する手残り率: ",
+        s_res_mult: "実質売却マルチプル（倍率）",
+        s_res_fee: "仲介手数料（概算）",
+        s_res_tax: "譲渡所得税等（概算）",
+        s_res_debt: "既存借入完済充当額",
+        mult_fair: "適正相場レンジ",
+        mult_high: "強気設定（買い手難航注意）",
+        btn_transfer_to_buyer: "🔄 この希望売却価格で買い手側の回収・DSCRを検証",
+        btn_copy_seller: "📄 売却手残り試算シートをコピー",
+        toast_transferred: "希望売却価格を買い手モードへ転送しました",
+        saved_title: "📁 保存済み案件リスト ＆ 横並び比較マトリクス",
+        view_list: "📋 リスト表示",
+        view_matrix: "📊 横並び比較テーブル",
+        matrix_scroll_hint: "↔ 左右にスクロールして比較",
+        saved_empty: "保存された案件はまだありません。上の「この買収案件を保存」ボタンから登録すると、リストや横並びテーブルで比較できます。",
+        btn_load_deal: "📥 読込",
+        btn_del_deal: "🗑️ 削除",
+        btn_export_json: "⬇️ JSON書き出し",
+        btn_import_json: "⬆️ JSON読み込み",
+        m_th_metric: "比較項目",
+        m_row_ev: "適正事業価値",
+        m_row_inv: "総投資額（運転資金込）",
+        m_row_payback: "投資回収期間",
+        m_row_dscr: "DSCR（返済余裕度）",
+        m_row_roi: "初年度ROI",
+        m_row_cf_debt: "返済中 年間CF",
+        m_row_cf_free: "完済後 年間CF",
+        m_row_stress_dscr: "悪化時 DSCR",
+        years_unit: "年",
+        real_val_prefix: "実額: ",
+        toast_saved: "案件を保存しました",
+        toast_loaded: "保存案件を読み込みました",
+        toast_deleted: "案件を削除しました",
+        toast_copied: "クリップボードにコピーしました",
+        toast_exported: "JSONファイルを書き出しました",
+        toast_imported: "JSONデータを読み込みました",
+        toast_import_err: "JSONファイルの形式が正しくありません",
+        share_text: "小規模M&A・事業買収の適正価格・投資回収期間・DSCR・売却手残りをブラウザで即断できる無料ツール！",
+        seo_h2_1: "小規模M&Aの適正価格シミュレーションと投資回収期間・DSCRの計算方法",
+        seo_p_1: "小規模M&Aや個人M&A（ETA・マイクロPE）で失敗を防ぐ最大の鍵は、売り手の希望価格に流されず「営業利益（またはSDE：オーナー報酬込み利益）の何年分で元が取れるか」を客観的に数値化することです。本ツールは、店舗買収・ECサイト買収・BtoB事業承継における適正事業価値の算出から、金融機関が重視する借入返済余裕度（DSCR）、さらに初期運転資金を含めた実質的な投資回収期間・ROIまでをブラウザ上で即座にシミュレーションできます。",
+        seo_h3_1: "1. 業種別の営業利益マルチプル相場（倍率の目安）",
+        seo_li_1: "店舗・飲食・サロン買収（1.5倍〜2.5倍）：立地やスタッフの定着率、設備の老朽化リスクがあるため、年買法（営業利益の2年前後）が標準的な目安となります。",
+        seo_li_2: "EC・Webメディア・コンテンツ事業（2.0倍〜3.0倍）：固定費が低く利益率が高い一方、広告単価やアルゴリズム変動を考慮し2.5倍前後で評価されるケースが多く見られます。",
+        seo_li_3: "安定BtoB・SaaS・継続課金モデル（3.0倍〜5.0倍）：解約率が低く売上の再現性が高い事業は、高いマルチプルでも長期的な投資回収が見込めます。",
+        seo_h3_2: "2. 金融機関の融資審査で最重要となる「DSCR（元利金返済カバー率）」とは？",
+        seo_p_2: "個人M&AやSBAローン等の事業買収融資では、DSCR（Debt Service Coverage Ratio）＝ 返済原資キャッシュフロー ÷ 年間元利返済額 が厳しくチェックされます。一般的にDSCRが1.2倍以上あれば安全圏とされ、1.0倍を下回ると本業の利益だけでは借入返済ができず自己資金の持ち出しが発生する危険水準となります。本シミュレータでは「利益20%減少＆金利2%上昇」のストレス検証も同時に行えるため、銀行融資面談前の事前チェックに最適です。",
+        seo_h3_3: "3. 事業売却の手残り金額・税金逆算のポイント",
+        seo_p_3: "売り手モードでは、希望売却価格からM&A仲介手数料、既存借入金の完済額、株式譲渡益にかかる税金（日本の個人株主の場合は約20.315%）を差し引いた「最終手残りキャッシュ」を逆算できます。さらにワンタップで買い手モードへ価格を転送できるため、「この売却価格で買い手は本当に投資回収できるのか？」という交渉の着地点を瞬時に検証できます。",
+        faq_h2: "よくある質問（FAQ）",
+        faq_q1: "Q1. 入力した財務データや案件情報は外部サーバーに送信されますか？",
+        faq_a1: "いいえ、一切送信されません。すべての計算処理とデータ保存はお使いのブラウザ内（LocalStorage）のみで完結します。オフライン環境でも動作し、機密性の高いM&A案件の試算も安心して行えます。",
+        faq_q2: "Q2. なぜ買収価格だけでなく「初期運転資金」を総投資額に含めるのですか？",
+        faq_a2: "事業引継ぎ直後は、仕入代金の支払いや売掛金の回収サイト、販促費などで手元キャッシュが一時的に減少します。買収対価と仲介手数料に加えて初期運転資金を総投資額に織り込むことで、資金ショートを防ぐ現実的な投資回収期間を算出できます。",
+        faq_q3: "Q3. 商談中に画面を見せる際、金額を隠すことはできますか？",
+        faq_a3: "画面右上の「伏せ字」ボタンをタップすると、金額部分にぼかし（モザイク）がかかり、利回りやDSCRなどの比率指標だけを表示したまま商談や画面共有を行えます。",
+        bookmark_guide: "📌 商談や融資面談ですぐ開けるよう、スマホの「ホーム画面に追加」またはブラウザの「ブックマーク登録」をおすすめします。",
+        privacy_link: "プライバシーポリシー・免責事項",
+        footer_share: "知人・同僚にこのツールを紹介する",
+        footer_disclaimer: "【利用規約・法的免責事項】当サイト「M&A・事業買収『適正価格＆投資回収』即断シミュレータ v2」が提供するすべての計算結果・グラフ・解説情報は、入力値に基づく一般的な参考目安であり、正確性・完全性・将来の収益性・融資審査の通過を保証するものではありません。税務・法務・財務デューデリジェンスについては必ず公認会計士・税理士・弁護士等の専門家にご相談ください。当サイトの利用により生じたいかなる損害についても運営者は一切の責任を負いません。"
+      },
+      en: {
+        top_disclaimer: "*All calculations (valuation, DSCR, payback period, charts) are estimates based on user inputs and do not guarantee accuracy or future returns. Use at your own discretion.",
+        app_title: "Small Business Valuation & Deal ROI Calc v2",
+        app_subtitle: "Instant SDE Multiple Valuation, SBA Loan DSCR, Payback Period & Seller Net Proceeds",
+        btn_mask: "👁️ Privacy Blur: OFF",
+        btn_mask_on: "🙈 Privacy Blur: ON",
+        btn_share_header: "🔗 Share Tool",
+        sticky_b_1: "Business Value",
+        sticky_b_2: "Total Investment",
+        sticky_b_3: "Payback Period",
+        sticky_b_4: "DSCR Safety",
+        sticky_s_1: "Asking Price",
+        sticky_s_2: "Net Proceeds",
+        sticky_s_3: "Implied Multiple",
+        sticky_s_4: "Net Margin",
+        mode_buyer: "🏢 Buyer Mode (Valuation & ROI)",
+        mode_seller: "🤝 Seller Mode (Net Proceeds)",
+        lbl_currency: "Currency",
+        lbl_unit: "Input Unit",
+        unit_1: "× 1 (Exact)",
+        unit_1000: "× 1,000 (K)",
+        unit_10000: "× 10,000 (10K)",
+        lbl_deal_name: "Deal Name (Memo / Compare)",
+        ph_deal_name: "e.g., Downtown Cafe / SaaS Co.",
+        b_input_title: "📥 Acquisition & Financial Inputs",
+        preset_heading: "⚡ Industry Quick Presets (Auto-fill typical SDE multiples)",
+        preset_retail: "🏪 Retail / Food (2.0x)",
+        preset_ec: "🛒 E-Commerce / Web (2.5x)",
+        preset_saas: "🏢 B2B / SaaS (3.8x)",
+        confirm_preset: "Overwrite current values with the selected industry preset benchmarks?",
+        toast_preset_applied: "Industry preset applied",
+        b_lbl_profit: "Annual Operating Profit or SDE (Seller's Discretionary Earnings)",
+        b_lbl_multiple: "Valuation Multiple (x)",
+        b_lbl_netdebt: "Net Debt (Debt − Cash)",
+        b_lbl_init_cost: "Closing & DD Costs (Broker, Legal, etc.)",
+        b_lbl_working_cap: "Initial Working Capital Buffer",
+        b_lbl_depr: "Annual Depreciation & Amortization",
+        b_lbl_capex: "Annual Maintenance CAPEX",
+        b_lbl_tax: "Effective Tax Rate (%)",
+        b_lbl_loan: "Acquisition Loan Amount (SBA / Bank)",
+        b_lbl_rate: "Interest Rate (Annual %)",
+        b_lbl_years: "Loan Term (Years)",
+        b_res_title: "📊 Buyer Simulation Results",
+        b_res_ev: "Estimated Equity / Business Value",
+        b_res_total_inv_prefix: "Total Investment (Value + Closing + Working Cap): ",
+        b_res_payback: "Payback Period (Total Investment)",
+        b_res_roi: "Year 1 Cash ROI (vs Total Inv.)",
+        b_res_cf_debt: "Annual Net CF (During Loan)",
+        b_res_cf_free: "Annual Free CF (Post-Loan)",
+        b_res_dscr: "Debt Service Coverage (DSCR)",
+        b_res_equity: "Required Equity Down Payment",
+        dscr_safe: "Safe Zone (1.2x+)",
+        dscr_warn: "Tight (1.0x–1.19x)",
+        dscr_danger: "Deficit Risk (<1.0x)",
+        dscr_nodebt: "No Debt (All Cash)",
+        b_stress_title: "⚠️ Stress Test (-20% Profit & +2.0% Interest Rate)",
+        b_stress_dscr: "Stressed DSCR:",
+        b_stress_cf: "Stressed Annual CF:",
+        chart_title: "📈 10-Year Cumulative Cash Flow & Payback Line",
+        chart_payback_yr: "Payback in Yr {y}",
+        chart_payback_over: ">10 Yrs (Review Terms)",
+        chart_post_debt: "Post-Debt CF Surge (+{pct}%)",
+        chart_breakeven_lbl: "Total Investment Line",
+        acc_summary: "▶ View Formula & Cash Flow Breakdown",
+        bd_profit: "1. Annual Operating Profit / SDE",
+        bd_tax: "2. Income Taxes (Effective Rate)",
+        bd_depr: "3. Depreciation (+ Add-back)",
+        bd_capex: "4. Maintenance CAPEX (− Deduct)",
+        bd_ocf: "5. Cash Flow Available for Debt Service",
+        bd_debt_service: "6. Annual Debt Service (P&I)",
+        bd_net_cf: "7. Annual Net Cash Flow (5 − 6)",
+        btn_save_deal: "💾 Save Deal to Comparison List",
+        btn_copy_summary: "📄 Copy Bank / Deal Summary",
+        btn_share_result: "🔗 Share with Partners",
+        result_disclaimer: "*Disclaimer: Valuation, payback period, DSCR, stress test, and chart outputs are rough estimates based on user inputs and do not guarantee loan approval or future profits.",
+        s_input_title: "📤 Business Sale & Net Proceeds Inputs",
+        s_lbl_price: "Target Asking / Sale Price",
+        s_lbl_profit: "Latest Annual Profit / SDE",
+        s_lbl_debt: "Existing Debt Paid Off at Closing",
+        s_lbl_fee_rate: "M&A Broker Fee Rate (%)",
+        s_lbl_basis: "Cost Basis / Book Value Deduction",
+        s_lbl_tax: "Capital Gains Tax Rate (%)",
+        s_res_title: "💰 Seller Net Proceeds & Multiple Check",
+        s_res_net: "Final Net Proceeds After Tax, Fees & Debt",
+        s_res_net_ratio: "Net Proceeds Retention Ratio: ",
+        s_res_mult: "Implied Sale Multiple",
+        s_res_fee: "Est. Broker Fee",
+        s_res_tax: "Est. Capital Gains Tax",
+        s_res_debt: "Existing Debt Payoff",
+        mult_fair: "Market Fair Range",
+        mult_high: "Aggressive (Harder to Finance)",
+        btn_transfer_to_buyer: "🔄 Test This Asking Price in Buyer Mode (ROI & DSCR)",
+        btn_copy_seller: "📄 Copy Seller Proceeds Sheet",
+        toast_transferred: "Asking price transferred to Buyer Mode",
+        saved_title: "📁 Saved Deals & Side-by-Side Comparison Matrix",
+        view_list: "📋 List View",
+        view_matrix: "📊 Comparison Matrix",
+        matrix_scroll_hint: "↔ Scroll horizontally to compare",
+        saved_empty: "No saved deals yet. Click 'Save Deal to Comparison List' above to compare multiple acquisition targets side by side.",
+        btn_load_deal: "📥 Load",
+        btn_del_deal: "🗑️ Delete",
+        btn_export_json: "⬇️ Export JSON",
+        btn_import_json: "⬆️ Import JSON",
+        m_th_metric: "Metric",
+        m_row_ev: "Business Value",
+        m_row_inv: "Total Investment",
+        m_row_payback: "Payback Period",
+        m_row_dscr: "DSCR",
+        m_row_roi: "Year 1 ROI",
+        m_row_cf_debt: "Annual CF (Loan)",
+        m_row_cf_free: "Annual CF (Post-Loan)",
+        m_row_stress_dscr: "Stressed DSCR",
+        years_unit: " yrs",
+        real_val_prefix: "Exact: ",
+        toast_saved: "Deal saved to list",
+        toast_loaded: "Saved deal loaded",
+        toast_deleted: "Deal deleted",
+        toast_copied: "Copied to clipboard",
+        toast_exported: "JSON file exported",
+        toast_imported: "JSON deals imported",
+        toast_import_err: "Invalid JSON file format",
+        share_text: "Free offline Small Business Valuation, SDE Multiple, SBA Loan DSCR & Deal ROI Calculator!",
+        seo_h2_1: "How to Use a Small Business Valuation Calculator & SBA Loan DSCR Analyzer",
+        seo_p_1: "When evaluating a small business acquisition or ETA (Entrepreneurship Through Acquisition) opportunity, looking strictly at top-line revenue can be misleading. This small business valuation calculator SDE multiple tool helps buyers and sellers model true enterprise value, working capital requirements, business acquisition ROI payback period, and bank loan DSCR (Debt Service Coverage Ratio) instantly in your browser.",
+        seo_h3_1: "1. Typical Small Business & Ecommerce Valuation Multiples",
+        seo_li_1: "Main Street Retail & Restaurants (1.5x – 2.5x SDE): Valued conservatively due to lease dependencies, staffing turnover, and physical equipment maintenance.",
+        seo_li_2: "Ecommerce & Content Websites (2.0x – 3.0x SDE): Lower overhead and high margins, balanced against ad-spend volatility and platform algorithm risks.",
+        seo_li_3: "B2B Services & SaaS (3.0x – 5.0x+ SDE/EBITDA): Recurring revenue and high customer retention justify higher multiples with predictable long-term cash flow.",
+        seo_h3_2: "2. Why SBA Loan DSCR & Stress Testing Matter",
+        seo_p_2: "Lenders evaluating an SBA loan DSCR calculator business acquisition model typically require a minimum DSCR of 1.20x to 1.25x. A DSCR below 1.0x means the business cannot cover its debt payments from operating cash flow alone. Our built-in stress test (-20% earnings and +2.0% interest rate) verifies whether the deal survives an economic downturn.",
+        seo_h3_3: "3. Seller Net Proceeds Calculator & Deal Structuring",
+        seo_p_3: "Business owners planning an exit can use Seller Mode as a seller net proceeds calculator business sale tool—deducting broker commissions, debt payoffs, and capital gains taxes—then transfer that exact asking price into Buyer Mode with one click to verify if a buyer can actually finance the deal.",
+        faq_h2: "Frequently Asked Questions (FAQ)",
+        faq_q1: "Q1. Is my confidential M&A financial data sent to any server?",
+        faq_a1: "No. Everything runs 100% locally in your browser using LocalStorage. No external APIs or servers ever receive your numbers.",
+        faq_q2: "Q2. Why include Initial Working Capital in Total Investment?",
+        faq_a2: "New owners need cash reserves on day one for inventory, payroll, and receivable cycles. Including working capital yields a realistic payback period and equity requirement.",
+        faq_q3: "Q3. Can I hide dollar amounts during live negotiations?",
+        faq_a3: "Yes. Tap the Privacy Blur button in the top bar to blur currency figures while keeping multiples, ROI percentages, and DSCR ratios visible.",
+        bookmark_guide: "📌 Tip: Add this tool to your phone's Home Screen or browser bookmarks for instant access during deal negotiations.",
+        privacy_link: "Privacy Policy & Disclaimer",
+        footer_share: "Share this tool with colleagues",
+        footer_disclaimer: "[Terms & Legal Disclaimer] All calculations, charts, and articles provided by Small Business Valuation & Deal ROI Calc v2 are for informational purposes only and do not constitute financial, tax, or legal advice. Consult qualified CPAs and attorneys before signing any M&A agreement."
+      },
+      zh: {
+        top_disclaimer: "※本工具计算的估值、DSCR、回本期及图表仅供参考，不保证准确性或未来收益，投资决策请自行承担责任。",
+        app_title: "中小企业并购估值与投资回报模拟器 v2",
+        app_subtitle: "快速测算SDE倍数估值、并购贷款DSCR、投资回收期及卖家税后净得",
+        btn_mask: "👁️ 隐私模糊: 关",
+        btn_mask_on: "🙈 隐私模糊: 开",
+        btn_share_header: "🔗 分享工具",
+        sticky_b_1: "合理企业价值",
+        sticky_b_2: "总投资额",
+        sticky_b_3: "投资回收期",
+        sticky_b_4: "偿债覆盖率(DSCR)",
+        sticky_s_1: "期望出售价",
+        sticky_s_2: "税后净到手",
+        sticky_s_3: "实际倍数",
+        sticky_s_4: "净得率",
+        mode_buyer: "🏢 买方模式（估值与回报）",
+        mode_seller: "🤝 卖方模式（出售净得测算）",
+        lbl_currency: "货币",
+        lbl_unit: "输入单位",
+        unit_1: "× 1（原值）",
+        unit_1000: "× 1,000（千）",
+        unit_10000: "× 10,000（万）",
+        lbl_deal_name: "项目名称（备注/对比）",
+        ph_deal_name: "例：连锁咖啡店A / 跨境电商B",
+        b_input_title: "📥 收购条件与财务数据输入",
+        preset_heading: "⚡ 行业快速预设（自动填入参考估值倍数）",
+        preset_retail: "🏪 实体门店/餐饮 (2.0x)",
+        preset_ec: "🛒 电商/网站 (2.5x)",
+        preset_saas: "🏢 稳定B2B/SaaS (3.8x)",
+        confirm_preset: "是否覆盖当前数值并应用所选行业的参考预设？",
+        toast_preset_applied: "已应用行业预设",
+        b_lbl_profit: "年营业利润 或 SDE（含店主薪酬利润）",
+        b_lbl_multiple: "评估倍数（Multiple）",
+        b_lbl_netdebt: "净有息负债（借款 − 现金）",
+        b_lbl_init_cost: "收购初期费用（中介费・尽调等）",
+        b_lbl_working_cap: "初期营运资金（交接后预留现金）",
+        b_lbl_depr: "年折旧与摊销（非现金支出）",
+        b_lbl_capex: "年维持性资本支出（CAPEX）",
+        b_lbl_tax: "实际所得税率（%）",
+        b_lbl_loan: "并购贷款金额（银行融资）",
+        b_lbl_rate: "贷款年利率（%）",
+        b_lbl_years: "还款期限（年）",
+        b_res_title: "📊 买方并购模拟结果",
+        b_res_ev: "合理企业价值（股权价值参考）",
+        b_res_total_inv_prefix: "总投资额（企业价值＋初期费用＋营运资金）: ",
+        b_res_payback: "投资回收期（按总投资计算）",
+        b_res_roi: "首年现金ROI（对总投资）",
+        b_res_cf_debt: "还款期年净现金流",
+        b_res_cf_free: "还清后年自由现金流",
+        b_res_dscr: "偿债覆盖率（DSCR）",
+        b_res_equity: "所需自有资金（总投资−贷款）",
+        dscr_safe: "安全区 (1.2x以上)",
+        dscr_warn: "警戒区 (1.0x–1.19x)",
+        dscr_danger: "危险/赤字 (<1.0x)",
+        dscr_nodebt: "无贷款（全款）",
+        b_stress_title: "⚠️ 压力测试（利润 -20% 且 利率 +2.0% 恶化时）",
+        b_stress_dscr: "恶化后 DSCR:",
+        b_stress_cf: "恶化后年现金流:",
+        chart_title: "📈 10年累计净现金流与回本线",
+        chart_payback_yr: "第{y}年回本",
+        chart_payback_over: "超10年（建议调整条件）",
+        chart_post_debt: "还清后CF激增 (+{pct}%)",
+        chart_breakeven_lbl: "总投资回本线",
+        acc_summary: "▶ 查看计算公式与现金流明细",
+        bd_profit: "① 年营业利润 / SDE",
+        bd_tax: "② 所得税（按有效税率扣除）",
+        bd_depr: "③ 折旧摊销（＋加回）",
+        bd_capex: "④ 维持性CAPEX（−扣除）",
+        bd_ocf: "⑤ 可用于偿债的经营现金流",
+        bd_debt_service: "⑥ 年还本付息总额",
+        bd_net_cf: "⑦ 还款期年净现金流（⑤ − ⑥）",
+        btn_save_deal: "💾 保存此项目到对比列表",
+        btn_copy_summary: "📄 复制银行融资/项目摘要单",
+        btn_share_result: "🔗 推荐给伙伴",
+        result_disclaimer: "※免责声明：显示的估值、回收期、DSCR、压力测试及图表均为基于输入数据的估算，不保证贷款审批或未来盈利。",
+        s_input_title: "📤 企业出售条件与净得倒推",
+        s_lbl_price: "期望出售价格（转让对价）",
+        s_lbl_profit: "最近年营业利润 / SDE",
+        s_lbl_debt: "交割时需结清的现有负债",
+        s_lbl_fee_rate: "并购中介佣金率（%）",
+        s_lbl_basis: "取得成本/注册资本账面扣除额",
+        s_lbl_tax: "资产/股权转让所得税率（%）",
+        s_res_title: "💰 卖家税后净得与估值倍数检查",
+        s_res_net: "扣除税金、佣金及还债后的最终净到手",
+        s_res_net_ratio: "期望售价净得率: ",
+        s_res_mult: "实际出售倍数",
+        s_res_fee: "预估中介佣金",
+        s_res_tax: "预估转让所得税",
+        s_res_debt: "现有负债清偿额",
+        mult_fair: "市场合理区间",
+        mult_high: "定价偏高（买方融资难）",
+        btn_transfer_to_buyer: "🔄 用此期望售价切换到买方模式验证回本与DSCR",
+        btn_copy_seller: "📄 复制卖家净得测算单",
+        toast_transferred: "已将期望售价传输至买方模式",
+        saved_title: "📁 已保存项目列表与横向对比矩阵",
+        view_list: "📋 列表视图",
+        view_matrix: "📊 横向对比表格",
+        matrix_scroll_hint: "↔ 左右滑动对比各项指标",
+        saved_empty: "暂无保存项目。点击上方“保存此项目”按钮即可在列表或横向表格中进行多项目对比。",
+        btn_load_deal: "📥 载入",
+        btn_del_deal: "🗑️ 删除",
+        btn_export_json: "⬇️ 导出 JSON",
+        btn_import_json: "⬆️ 导入 JSON",
+        m_th_metric: "对比指标",
+        m_row_ev: "合理企业价值",
+        m_row_inv: "总投资额（含营运资金）",
+        m_row_payback: "投资回收期",
+        m_row_dscr: "DSCR（偿债率）",
+        m_row_roi: "首年ROI",
+        m_row_cf_debt: "还款期年CF",
+        m_row_cf_free: "还清后年CF",
+        m_row_stress_dscr: "压力测试DSCR",
+        years_unit: "年",
+        real_val_prefix: "实际金额: ",
+        toast_saved: "项目已保存",
+        toast_loaded: "已载入保存的项目",
+        toast_deleted: "项目已删除",
+        toast_copied: "已复制到剪贴板",
+        toast_exported: "JSON文件已导出",
+        toast_imported: "JSON数据已导入",
+        toast_import_err: "JSON文件格式无效",
+        share_text: "免费离线中小企业并购估值、SDE倍数、贷款DSCR与投资回收期模拟器！",
+        seo_h2_1: "中小企业并购估值与投资回收期、DSCR计算指南",
+        seo_p_1: "在中小企业并购与个人创业收购（ETA）中，客观衡量需要多少年营业利润（SDE）才能收回总投资至关重要。本工具可在浏览器内离线测算门店、电商与B2B企业的合理估值、含初期营运资金的总投资额、投资回收期及银行最看重的偿债覆盖率（DSCR）。",
+        seo_h3_1: "1. 各行业营业利润估值倍数参考",
+        seo_li_1: "实体门店与餐饮（1.5倍–2.5倍）：受租约、人员流动和设备折旧影响，通常以2倍左右为基准。",
+        seo_li_2: "电商与网站媒体（2.0倍–3.0倍）：固定成本低，但需考虑流量与广告成本波动，常见为2.5倍左右。",
+        seo_li_3: "稳定B2B与SaaS（3.0倍–5.0倍）：续费率高、现金流可预测，享有更高的估值倍数。",
+        seo_h3_2: "2. 银行并购贷款的核心指标：DSCR（偿债覆盖率）",
+        seo_p_2: "银行审批并购贷款时通常要求DSCR达到1.2倍以上。若低于1.0倍，说明企业经营现金流不足以偿还贷款本息。本工具内置利润下降20%且利率上升2%的压力测试，助您在面谈前提前排雷。",
+        seo_h3_3: "3. 卖家净到手金额倒推与双边验证",
+        seo_p_3: "卖方模式可扣除中介费、现有负债和资本利得税，算出真实落袋金额，并支持一键导入买方模式验证买家的还款可行性。",
+        faq_h2: "常见问题（FAQ）",
+        faq_q1: "Q1. 输入的财务数据会上传到服务器吗？",
+        faq_a1: "不会。所有计算与保存均在本地浏览器（LocalStorage）完成，完全离线保护商业机密。",
+        faq_q2: "Q2. 为什么要把初期营运资金计入总投资额？",
+        faq_a2: "交接初期需要预留采购、工资和账期周转现金，将其计入总投资才能得出真实的回本周期。",
+        faq_q3: "Q3. 商务洽谈时如何隐藏具体金额？",
+        faq_a3: "点击右上角“隐私模糊”按钮即可对金额打码，仅展示倍数、ROI和DSCR等比率。",
+        bookmark_guide: "📌 建议将本页面添加到手机“主屏幕”或浏览器书签，方便在商务洽谈与银行面谈时随时调用。",
+        privacy_link: "隐私政策与免责声明",
+        footer_share: "将此工具分享给同事或伙伴",
+        footer_disclaimer: "【使用条款与免责声明】本网站提供的所有测算结果、图表及文章仅供参考，不构成投资、税务或法律建议。签署任何并购协议前请咨询专业会计师与律师。"
+      },
+      ko: {
+        top_disclaimer: "※본 도구의 산출 결과(적정가치, DSCR, 회수기간, 그래프 등)는 입력값에 기반한 참고용이며 정확성이나 미래 수익을 보장하지 않습니다.",
+        app_title: "소규모 M&A 적정가치 & 투자회수 즉시 시뮬레이터 v2",
+        app_subtitle: "사업인수 적정가치, 대출상환 DSCR, 투자회수기간 및 매각 실수령액 즉시 계산",
+        btn_mask: "👁️ 금액가림: OFF",
+        btn_mask_on: "🙈 금액가림: ON",
+        btn_share_header: "🔗 공유하기",
+        sticky_b_1: "적정 사업가치",
+        sticky_b_2: "총 투자금액",
+        sticky_b_3: "투자회수기간",
+        sticky_b_4: "상환여력(DSCR)",
+        sticky_s_1: "희망 매각가",
+        sticky_s_2: "최종 실수령액",
+        sticky_s_3: "실질 멀티플",
+        sticky_s_4: "실수령률",
+        mode_buyer: "🏢 매수자 모드 (인수·투자회수)",
+        mode_seller: "🤝 매도자 모드 (매각 실수령액)",
+        lbl_currency: "통화",
+        lbl_unit: "입력 단위",
+        unit_1: "× 1 (원단위)",
+        unit_1000: "× 1,000 (천)",
+        unit_10000: "× 10,000 (만)",
+        lbl_deal_name: "안건명 (메모·비교용)",
+        ph_deal_name: "예: 역세권 카페 A / 이커머스 B",
+        b_input_title: "📥 인수 조건 및 재무 데이터 입력",
+        preset_heading: "⚡ 업종별 빠른 프리셋 (평균 멀티플 자동 설정)",
+        preset_retail: "🏪 매장·외식업 (2.0x)",
+        preset_ec: "🛒 이커머스·웹 (2.5x)",
+        preset_saas: "🏢 안정 B2B·SaaS (3.8x)",
+        confirm_preset: "현재 입력값을 덮어쓰고 선택한 업종 프리셋 기준값을 적용할까요?",
+        toast_preset_applied: "업종 프리셋이 적용되었습니다",
+        b_lbl_profit: "연간 영업이익 또는 SDE (대표자 보수 포함 이익)",
+        b_lbl_multiple: "평가 멀티플 (배수)",
+        b_lbl_netdebt: "순유이자부채 (차입금 − 현금성자산)",
+        b_lbl_init_cost: "인수 초기 부대비용 (중개수수료·실사 등)",
+        b_lbl_working_cap: "초기 운전자본 (인수 직후 확보 현금)",
+        b_lbl_depr: "연간 감가상각비 (비현금성 비용)",
+        b_lbl_capex: "연간 유지보수 설비투자 (CAPEX)",
+        b_lbl_tax: "실효세율 (%)",
+        b_lbl_loan: "M&A 인수자금 대출액",
+        b_lbl_rate: "대출 금리 (연이율 %)",
+        b_lbl_years: "상환 기간 (년)",
+        b_res_title: "📊 매수 시뮬레이션 결과",
+        b_res_ev: "적정 사업가치 (지분가치 기준)",
+        b_res_total_inv_prefix: "총 투자금액 (사업가치+초기비용+운전자본): ",
+        b_res_payback: "투자회수기간 (총투자 기준)",
+        b_res_roi: "첫해 현금 ROI (총투자 대비)",
+        b_res_cf_debt: "상환기간 중 연간 순현금흐름",
+        b_res_cf_free: "상환완료 후 연간 잉여현금흐름",
+        b_res_dscr: "원리금상환비율 (DSCR)",
+        b_res_equity: "필요 자기자본 (총투자−대출)",
+        dscr_safe: "안전권 (1.2x 이상)",
+        dscr_warn: "주의권 (1.0x–1.19x)",
+        dscr_danger: "위험·적자 (1.0x 미만)",
+        dscr_nodebt: "무차입 (상환없음)",
+        b_stress_title: "⚠️ 스트레스 테스트 (이익 -20% & 금리 +2.0% 악화 시)",
+        b_stress_dscr: "악화 시 DSCR:",
+        b_stress_cf: "악화 시 연간 CF:",
+        chart_title: "📈 10년간 누적 순현금흐름 & 투자회수선",
+        chart_payback_yr: "{y}년차 회수 달성",
+        chart_payback_over: "10년 초과 (조건 재검토)",
+        chart_post_debt: "완제 후 CF 급증 (+{pct}%)",
+        chart_breakeven_lbl: "총투자 회수선",
+        acc_summary: "▶ 계산식 및 현금흐름 상세 내역 보기",
+        bd_profit: "① 연간 영업이익 / SDE",
+        bd_tax: "② 법인세 등 (실효세율 차감)",
+        bd_depr: "③ 감가상각비 (+ 가산)",
+        bd_capex: "④ 유지보수 CAPEX (− 차감)",
+        bd_ocf: "⑤ 상환 전 영업현금흐름 (상환재원)",
+        bd_debt_service: "⑥ 연간 원리금 상환액",
+        bd_net_cf: "⑦ 상환기간 중 연간 순CF (⑤ − ⑥)",
+        btn_save_deal: "💾 이 인수 안건을 저장하여 비교 목록에 추가",
+        btn_copy_summary: "📄 안건 요약 시트 복사 (은행 상담용)",
+        btn_share_result: "🔗 지인·동료에게 공유하기",
+        result_disclaimer: "※면책조항: 표시된 적정가치, 회수기간, DSCR, 스트레스 테스트 및 그래프는 입력값에 따른 개산치이며 대출 승인이나 미래 수익을 보장하지 않습니다.",
+        s_input_title: "📤 사업 매각 조건 및 실수령액 역산 입력",
+        s_lbl_price: "희망 매각가격 (양도가액)",
+        s_lbl_profit: "최근 연간 영업이익 / SDE",
+        s_lbl_debt: "매각 시 상환할 기존 차입금",
+        s_lbl_fee_rate: "M&A 중개수수료율 (%)",
+        s_lbl_basis: "취득가액·자본금 등 장부가 공제액",
+        s_lbl_tax: "양도소득세 등 세율 (%)",
+        s_res_title: "💰 매각 실수령액 및 시세 체크 결과",
+        s_res_net: "세금·수수료·부채상환 후 최종 실수령액",
+        s_res_net_ratio: "희망 매각가 대비 실수령률: ",
+        s_res_mult: "실질 매각 멀티플 (배수)",
+        s_res_fee: "중개수수료 (개산)",
+        s_res_tax: "양도소득세 등 (개산)",
+        s_res_debt: "기존 차입금 상환액",
+        mult_fair: "적정 시세 구간",
+        mult_high: "고평가 주의 (매수자 자금조달 난항)",
+        btn_transfer_to_buyer: "🔄 이 희망 매각가로 매수자 측 회수·DSCR 검증",
+        btn_copy_seller: "📄 매각 실수령 시산 시트 복사",
+        toast_transferred: "희망 매각가를 매수자 모드로 전송했습니다",
+        saved_title: "📁 저장된 안건 목록 & 가로 비교 매트릭스",
+        view_list: "📋 리스트 보기",
+        view_matrix: "📊 가로 비교 테이블",
+        matrix_scroll_hint: "↔ 좌우로 스크롤하여 비교",
+        saved_empty: "저장된 안건이 없습니다. 상단의 '이 인수 안건을 저장' 버튼을 누르면 리스트나 가로 비교표로 비교할 수 있습니다.",
+        btn_load_deal: "📥 불러오기",
+        btn_del_deal: "🗑️ 삭제",
+        btn_export_json: "⬇️ JSON 내보내기",
+        btn_import_json: "⬆️ JSON 가져오기",
+        m_th_metric: "비교 항목",
+        m_row_ev: "적정 사업가치",
+        m_row_inv: "총 투자금액 (운전자본 포함)",
+        m_row_payback: "투자회수기간",
+        m_row_dscr: "DSCR (상환여력)",
+        m_row_roi: "첫해 ROI",
+        m_row_cf_debt: "상환 중 연간 CF",
+        m_row_cf_free: "완제 후 연간 CF",
+        m_row_stress_dscr: "악화 시 DSCR",
+        years_unit: "년",
+        real_val_prefix: "실금액: ",
+        toast_saved: "안건이 저장되었습니다",
+        toast_loaded: "저장된 안건을 불러왔습니다",
+        toast_deleted: "안건이 삭제되었습니다",
+        toast_copied: "클립보드에 복사되었습니다",
+        toast_exported: "JSON 파일을 내보냈습니다",
+        toast_imported: "JSON 데이터를 가져왔습니다",
+        toast_import_err: "올바르지 않은 JSON 파일 형식입니다",
+        share_text: "소규모 M&A·사업인수 적정가치, 투자회수기간, DSCR, 매각 실수령액을 브라우저에서 즉시 계산하는 무료 도구!",
+        seo_h2_1: "소규모 M&A 적정가치 시뮬레이션과 투자회수기간·DSCR 계산 방법",
+        seo_p_1: "소규모 M&A나 개인 사업인수에서 실패를 막으려면 영업이익(SDE) 대비 몇 년 만에 원금을 회수할 수 있는지 객관적으로 검증해야 합니다. 본 도구는 매장·이커머스·B2B 사업의 적정가치, 초기 운전자본을 포함한 총투자금액, 투자회수기간 및 은행 심사 핵심 지표인 DSCR을 오프라인에서 즉시 계산합니다.",
+        seo_h3_1: "1. 업종별 영업이익 멀티플 시세 기준",
+        seo_li_1: "매장·외식·뷰티 (1.5배~2.5배): 입지와 인력 유지, 설비 노후화 리스크를 반영해 영업이익의 2년 전후가 표준입니다.",
+        seo_li_2: "이커머스·웹미디어 (2.0배~3.0배): 고정비가 낮고 이익률이 높으나 광고비 및 플랫폼 변동성을 감안해 2.5배 전후로 평가됩니다.",
+        seo_li_3: "안정 B2B·SaaS (3.0배~5.0배): 해지율이 낮고 반복 매출이 발생하므로 높은 멀티플에서도 안정적인 회수가 가능합니다.",
+        seo_h3_2: "2. 금융기관 대출 심사의 핵심 'DSCR(원리금상환비율)'이란?",
+        seo_p_2: "사업인수 대출 심사에서는 DSCR(상환재원 현금흐름 ÷ 연간 원리금상환액)이 1.2배 이상인지 엄격히 확인합니다. 1.0배 미만이면 본업 이익만으로 대출 상환이 불가능합니다. 이익 20% 감소 및 금리 2% 상승 스트레스 테스트를 통해 사전에 안전성을 점검하세요.",
+        seo_h3_3: "3. 사업 매각 실수령액 역산 및 양방향 검증",
+        seo_p_3: "매도자 모드에서 희망 매각가로부터 중개수수료, 기존 대출 상환액, 양도소득세를 차감한 최종 실수령액을 계산하고, 원클릭으로 매수자 모드에 전송해 매수자의 상환 가능 여부를 검증할 수 있습니다.",
+        faq_h2: "자주 묻는 질문 (FAQ)",
+        faq_q1: "Q1. 입력한 재무 데이터나 안건 정보가 외부 서버로 전송되나요?",
+        faq_a1: "아니요, 전혀 전송되지 않습니다. 모든 계산과 저장은 사용자의 브라우저(LocalStorage) 내에서만 처리됩니다.",
+        faq_q2: "Q2. 왜 인수대금 외에 '초기 운전자본'을 총투자액에 포함하나요?",
+        faq_a2: "인수 직후 매입대금 결제, 인건비, 매출채권 회수 시차 등으로 운영자금이 필요하므로 이를 포함해야 현실적인 회수기간이 산출됩니다.",
+        faq_q3: "Q3. 미팅 중 화면을 보여줄 때 금액을 가릴 수 있나요?",
+        faq_a3: "우측 상단의 '금액가림' 버튼을 누르면 금액 부분에 블러 처리가 되어 수익률과 DSCR 비율만 표시한 채 상담할 수 있습니다.",
+        bookmark_guide: "📌 상담이나 대출 미팅 시 바로 열 수 있도록 스마트폰 '홈 화면에 추가' 또는 브라우저 북마크 등록을 권장합니다.",
+        privacy_link: "개인정보처리방침 및 면책조항",
+        footer_share: "지인·동료에게 이 도구 공유하기",
+        footer_disclaimer: "[이용약관 및 법적 면책조항] 본 사이트가 제공하는 모든 계산 결과·그래프·해설은 입력값에 기반한 참고 기준이며 정확성이나 미래 수익, 대출 승인을 보장하지 않습니다. 계약 전 반드시 공인회계사·세무사·변호사와 상담하시기 바랍니다."
+      },
+      es: {
+        top_disclaimer: "*Todos los cálculos (valoración, DSCR, recuperación, gráficos) son estimaciones orientativas y no garantizan precisión ni beneficios futuros.",
+        app_title: "Calculadora de Valoración M&A y ROI de Negocios v2",
+        app_subtitle: "Valoración por múltiplos SDE, DSCR bancario, periodo de recuperación y neto del vendedor",
+        btn_mask: "👁️ Ocultar cifras: OFF",
+        btn_mask_on: "🙈 Ocultar cifras: ON",
+        btn_share_header: "🔗 Compartir",
+        sticky_b_1: "Valor Negocio",
+        sticky_b_2: "Inversión Total",
+        sticky_b_3: "Recuperación",
+        sticky_b_4: "Cobertura DSCR",
+        sticky_s_1: "Precio Venta",
+        sticky_s_2: "Neto Vendedor",
+        sticky_s_3: "Múltiplo Impl.",
+        sticky_s_4: "Margen Neto",
+        mode_buyer: "🏢 Modo Comprador (ROI y DSCR)",
+        mode_seller: "🤝 Modo Vendedor (Neto Venta)",
+        lbl_currency: "Moneda",
+        lbl_unit: "Unidad",
+        unit_1: "× 1 (Exacto)",
+        unit_1000: "× 1,000 (Miles)",
+        unit_10000: "× 10,000 (10K)",
+        lbl_deal_name: "Nombre de Operación",
+        ph_deal_name: "Ej: Cafetería Centro / Tienda Online",
+        b_input_title: "📥 Datos Financieros de Adquisición",
+        preset_heading: "⚡ Preajustes por Sector (Múltiplos típicos)",
+        preset_retail: "🏪 Local / Hostelería (2.0x)",
+        preset_ec: "🛒 E-Commerce / Web (2.5x)",
+        preset_saas: "🏢 B2B / SaaS (3.8x)",
+        confirm_preset: "¿Sobrescribir los valores actuales con el preajuste del sector seleccionado?",
+        toast_preset_applied: "Preajuste sectorial aplicado",
+        b_lbl_profit: "Beneficio Operativo Anual o SDE",
+        b_lbl_multiple: "Múltiplo de Valoración (x)",
+        b_lbl_netdebt: "Deuda Neta (Deuda − Caja)",
+        b_lbl_init_cost: "Gastos Iniciales (Intermediación, DD)",
+        b_lbl_working_cap: "Capital Circulante Inicial (Fondo maniobra)",
+        b_lbl_depr: "Amortización y Depreciación Anual",
+        b_lbl_capex: "CAPEX de Mantenimiento Anual",
+        b_lbl_tax: "Tasa Impositiva Efectiva (%)",
+        b_lbl_loan: "Préstamo de Adquisición",
+        b_lbl_rate: "Tasa de Interés Anual (%)",
+        b_lbl_years: "Plazo del Préstamo (Años)",
+        b_res_title: "📊 Resultados para el Comprador",
+        b_res_ev: "Valor Razonable del Negocio",
+        b_res_total_inv_prefix: "Inversión Total (Valor + Gastos + Circulante): ",
+        b_res_payback: "Periodo de Recuperación (Payback)",
+        b_res_roi: "ROI de Caja Año 1",
+        b_res_cf_debt: "Flujo Caja Neto Anual (Con Deuda)",
+        b_res_cf_free: "Flujo Caja Libre (Sin Deuda)",
+        b_res_dscr: "Ratio Cobertura Deuda (DSCR)",
+        b_res_equity: "Capital Propio Requerido",
+        dscr_safe: "Zona Segura (1.2x+)",
+        dscr_warn: "Ajustado (1.0x–1.19x)",
+        dscr_danger: "Déficit (<1.0x)",
+        dscr_nodebt: "Sin Deuda",
+        b_stress_title: "⚠️ Prueba de Estrés (-20% Beneficio y +2.0% Interés)",
+        b_stress_dscr: "DSCR Estresado:",
+        b_stress_cf: "Flujo Anual Estresado:",
+        chart_title: "📈 Flujo Acumulado a 10 Años y Recuperación",
+        chart_payback_yr: "Recuperado en Año {y}",
+        chart_payback_over: ">10 Años (Revisar)",
+        chart_post_debt: "Salto CF sin deuda (+{pct}%)",
+        chart_breakeven_lbl: "Línea Inversión Total",
+        acc_summary: "▶ Ver Fórmula y Desglose de Flujo de Caja",
+        bd_profit: "1. Beneficio Operativo / SDE",
+        bd_tax: "2. Impuestos sobre Beneficios",
+        bd_depr: "3. Amortización (+ Suma)",
+        bd_capex: "4. CAPEX Mantenimiento (− Resta)",
+        bd_ocf: "5. Flujo Disponible para Deuda",
+        bd_debt_service: "6. Servicio Anual de Deuda (Capital+Interés)",
+        bd_net_cf: "7. Flujo Neto Anual (5 − 6)",
+        btn_save_deal: "💾 Guardar Operación para Comparar",
+        btn_copy_summary: "📄 Copiar Ficha Resumen para Banco",
+        btn_share_result: "🔗 Compartir con Socios",
+        result_disclaimer: "*Aviso legal: Los valores, plazos, DSCR y gráficos son estimaciones basadas en los datos introducidos y no garantizan financiación ni beneficios.",
+        s_input_title: "📤 Datos de Venta y Cálculo Neto",
+        s_lbl_price: "Precio Solicitado de Venta",
+        s_lbl_profit: "Último Beneficio Anual / SDE",
+        s_lbl_debt: "Deuda Existente a Liquidar",
+        s_lbl_fee_rate: "Comisión Intermediario M&A (%)",
+        s_lbl_basis: "Valor Contable / Coste Adquisición",
+        s_lbl_tax: "Impuesto Ganancias Patrimoniales (%)",
+        s_res_title: "💰 Resultado Neto para el Vendedor",
+        s_res_net: "Efectivo Neto Final Tras Impuestos y Deudas",
+        s_res_net_ratio: "Porcentaje neto sobre precio venta: ",
+        s_res_mult: "Múltiplo Implícito de Venta",
+        s_res_fee: "Comisión Intermediario Est.",
+        s_res_tax: "Impuestos Estimados",
+        s_res_debt: "Cancelación Deuda Existente",
+        mult_fair: "Rango de Mercado",
+        mult_high: "Precio Alto (Difícil Financiación)",
+        btn_transfer_to_buyer: "🔄 Probar este Precio en Modo Comprador (ROI y DSCR)",
+        btn_copy_seller: "📄 Copiar Resumen del Vendedor",
+        toast_transferred: "Precio transferido al Modo Comprador",
+        saved_title: "📁 Operaciones Guardadas y Matriz Comparativa",
+        view_list: "📋 Vista Lista",
+        view_matrix: "📊 Tabla Comparativa",
+        matrix_scroll_hint: "↔ Desliza horizontalmente para comparar",
+        saved_empty: "Aún no hay operaciones guardadas. Pulsa 'Guardar Operación' arriba para comparar varias opciones.",
+        btn_load_deal: "📥 Cargar",
+        btn_del_deal: "🗑️ Borrar",
+        btn_export_json: "⬇️ Exportar JSON",
+        btn_import_json: "⬆️ Importar JSON",
+        m_th_metric: "Métrica",
+        m_row_ev: "Valor Negocio",
+        m_row_inv: "Inversión Total",
+        m_row_payback: "Recuperación",
+        m_row_dscr: "DSCR",
+        m_row_roi: "ROI Año 1",
+        m_row_cf_debt: "CF Anual (Deuda)",
+        m_row_cf_free: "CF Anual (Libre)",
+        m_row_stress_dscr: "DSCR Estrés",
+        years_unit: " años",
+        real_val_prefix: "Exacto: ",
+        toast_saved: "Operación guardada",
+        toast_loaded: "Operación cargada",
+        toast_deleted: "Operación eliminada",
+        toast_copied: "Copiado al portapapeles",
+        toast_exported: "Archivo JSON exportado",
+        toast_imported: "Datos JSON importados",
+        toast_import_err: "Formato JSON no válido",
+        share_text: "Calculadora gratuita offline de valoración de pymes, múltiplos SDE, DSCR bancario y ROI de adquisición.",
+        seo_h2_1: "Cómo calcular la valoración de una pyme, el DSCR y el retorno de inversión",
+        seo_p_1: "Al comprar o vender un pequeño negocio, evaluar el múltiplo sobre SDE (beneficio discrecional del propietario), el capital circulante inicial y la cobertura de deuda (DSCR) evita sobrepagar y asegura la viabilidad financiera.",
+        seo_h3_1: "1. Múltiplos habituales por sector",
+        seo_li_1: "Comercio y Hostelería (1.5x – 2.5x SDE): Valoración prudente por dependencia de ubicación y personal.",
+        seo_li_2: "E-Commerce y Web (2.0x – 3.0x SDE): Bajos costes fijos equilibrados por el riesgo de captación de tráfico.",
+        seo_li_3: "B2B y SaaS (3.0x – 5.0x SDE): Ingresos recurrentes que permiten múltiplos superiores.",
+        seo_h3_2: "2. Importancia del DSCR y la prueba de estrés",
+        seo_p_2: "Los bancos suelen exigir un DSCR mínimo de 1.20x. Nuestra simulación verifica si el negocio resiste una caída del 20% en beneficios y una subida del 2% en tipos de interés.",
+        seo_h3_3: "3. Cálculo del neto para el vendedor",
+        seo_p_3: "Permite descontar comisiones, deudas e impuestos para conocer la liquidez real tras la venta y validar si el precio es financiable para el comprador.",
+        faq_h2: "Preguntas Frecuentes (FAQ)",
+        faq_q1: "P1. ¿Se envían mis datos financieros a algún servidor?",
+        faq_a1: "No. Todo se procesa y guarda exclusivamente en tu navegador (LocalStorage) sin conexión externa.",
+        faq_q2: "P2. ¿Por qué incluir el capital circulante inicial?",
+        faq_a2: "Garantiza liquidez operativa desde el primer día para inventario y nóminas, ofreciendo un plazo de recuperación realista.",
+        faq_q3: "P3. ¿Puedo ocultar los importes durante una reunión?",
+        faq_a3: "Sí, usa el botón 'Ocultar cifras' en la barra superior para difuminar los montos y mostrar solo ratios.",
+        bookmark_guide: "📌 Consejo: Añade esta herramienta a tu pantalla de inicio o marcadores para usarla al instante en reuniones.",
+        privacy_link: "Política de Privacidad y Aviso Legal",
+        footer_share: "Compartir esta herramienta",
+        footer_disclaimer: "[Términos y Aviso Legal] Los resultados y gráficos son meramente informativos y no constituyen asesoramiento financiero, fiscal ni legal."
+      },
+      pt: {
+        top_disclaimer: "*Todos os cálculos (avaliação, DSCR, payback, gráficos) são estimativas baseadas nos dados inseridos e não garantem resultados futuros.",
+        app_title: "Calculadora de Valuation M&A e ROI de Negócios v2",
+        app_subtitle: "Valuation por múltiplos SDE, DSCR bancário, payback e líquido do vendedor",
+        btn_mask: "👁️ Ocultar valores: OFF",
+        btn_mask_on: "🙈 Ocultar valores: ON",
+        btn_share_header: "🔗 Compartilhar",
+        sticky_b_1: "Valor Negócio",
+        sticky_b_2: "Invest. Total",
+        sticky_b_3: "Payback",
+        sticky_b_4: "Índice DSCR",
+        sticky_s_1: "Preço Pedido",
+        sticky_s_2: "Líquido Venda",
+        sticky_s_3: "Múltiplo Impl.",
+        sticky_s_4: "Margem Líq.",
+        mode_buyer: "🏢 Modo Comprador (ROI e DSCR)",
+        mode_seller: "🤝 Modo Vendedor (Líquido Venda)",
+        lbl_currency: "Moeda",
+        lbl_unit: "Unidade",
+        unit_1: "× 1 (Exato)",
+        unit_1000: "× 1.000 (Mil)",
+        unit_10000: "× 10.000 (10K)",
+        lbl_deal_name: "Nome do Negócio",
+        ph_deal_name: "Ex: Cafeteria Centro / E-commerce B",
+        b_input_title: "📥 Dados Financeiros da Aquisição",
+        preset_heading: "⚡ Predefinições por Setor (Múltiplos típicos)",
+        preset_retail: "🏪 Loja / Alimentação (2.0x)",
+        preset_ec: "🛒 E-Commerce / Web (2.5x)",
+        preset_saas: "🏢 B2B / SaaS (3.8x)",
+        confirm_preset: "Substituir os valores atuais pelos parâmetros de referência do setor?",
+        toast_preset_applied: "Predefinição setorial aplicada",
+        b_lbl_profit: "Lucro Operacional Anual ou SDE",
+        b_lbl_multiple: "Múltiplo de Avaliação (x)",
+        b_lbl_netdebt: "Dívida Líquida (Dívida − Caixa)",
+        b_lbl_init_cost: "Custos Iniciais (Corretagem, Due Diligence)",
+        b_lbl_working_cap: "Capital de Giro Inicial (Reserva Caixa)",
+        b_lbl_depr: "Depreciação e Amortização Anual",
+        b_lbl_capex: "CAPEX de Manutenção Anual",
+        b_lbl_tax: "Alíquota Efetiva de Impostos (%)",
+        b_lbl_loan: "Financiamento da Aquisição",
+        b_lbl_rate: "Taxa de Juros Anual (%)",
+        b_lbl_years: "Prazo do Empréstimo (Anos)",
+        b_res_title: "📊 Resultados para o Comprador",
+        b_res_ev: "Valor Justo do Negócio",
+        b_res_total_inv_prefix: "Investimento Total (Valor + Custos + Giro): ",
+        b_res_payback: "Prazo de Retorno (Payback)",
+        b_res_roi: "ROI de Caixa Ano 1",
+        b_res_cf_debt: "Fluxo Caixa Anual (Com Dívida)",
+        b_res_cf_free: "Fluxo Caixa Livre (Sem Dívida)",
+        b_res_dscr: "Cobertura da Dívida (DSCR)",
+        b_res_equity: "Capital Próprio Necessário",
+        dscr_safe: "Zona Segura (1.2x+)",
+        dscr_warn: "Atenção (1.0x–1.19x)",
+        dscr_danger: "Déficit (<1.0x)",
+        dscr_nodebt: "Sem Dívida",
+        b_stress_title: "⚠️ Teste de Estresse (-20% Lucro e +2.0% Juros)",
+        b_stress_dscr: "DSCR Estressado:",
+        b_stress_cf: "Fluxo Anual Estressado:",
+        chart_title: "📈 Fluxo Acumulado em 10 Anos e Payback",
+        chart_payback_yr: "Payback no Ano {y}",
+        chart_payback_over: ">10 Anos (Revisar)",
+        chart_post_debt: "Alta CF pós-dívida (+{pct}%)",
+        chart_breakeven_lbl: "Linha Investimento Total",
+        acc_summary: "▶ Ver Fórmula e Detalhamento do Fluxo de Caixa",
+        bd_profit: "1. Lucro Operacional / SDE",
+        bd_tax: "2. Impostos sobre Lucro",
+        bd_depr: "3. Depreciação (+ Soma)",
+        bd_capex: "4. CAPEX Manutenção (− Deduz)",
+        bd_ocf: "5. Fluxo Disponível para Dívida",
+        bd_debt_service: "6. Serviço Anual da Dívida",
+        bd_net_cf: "7. Fluxo Líquido Anual (5 − 6)",
+        btn_save_deal: "💾 Salvar Negócio para Comparar",
+        btn_copy_summary: "📄 Copiar Resumo para Banco",
+        btn_share_result: "🔗 Compartilhar com Sócios",
+        result_disclaimer: "*Aviso: Os valores, payback, DSCR e gráficos são estimativas orientativas e não garantem aprovação de crédito ou lucros futuros.",
+        s_input_title: "📤 Dados de Venda e Cálculo Líquido",
+        s_lbl_price: "Preço Pedido de Venda",
+        s_lbl_profit: "Último Lucro Anual / SDE",
+        s_lbl_debt: "Dívida Existente a Quitar na Venda",
+        s_lbl_fee_rate: "Comissão Intermediação M&A (%)",
+        s_lbl_basis: "Custo de Aquisição / Valor Contábil",
+        s_lbl_tax: "Imposto sobre Ganho de Capital (%)",
+        s_res_title: "💰 Resultado Líquido para o Vendedor",
+        s_res_net: "Valor Líquido Final Após Impostos e Dívidas",
+        s_res_net_ratio: "Percentual líquido sobre preço pedido: ",
+        s_res_mult: "Múltiplo Implícito de Venda",
+        s_res_fee: "Comissão Estimada",
+        s_res_tax: "Impostos Estimados",
+        s_res_debt: "Quitação Dívida Existente",
+        mult_fair: "Faixa de Mercado",
+        mult_high: "Preço Elevado (Difícil Financiar)",
+        btn_transfer_to_buyer: "🔄 Testar este Preço no Modo Comprador (ROI e DSCR)",
+        btn_copy_seller: "📄 Copiar Planilha do Vendedor",
+        toast_transferred: "Preço transferido para o Modo Comprador",
+        saved_title: "📁 Negócios Salvos e Matriz Comparativa",
+        view_list: "📋 Lista",
+        view_matrix: "📊 Tabela Comparativa",
+        matrix_scroll_hint: "↔ Deslize para o lado para comparar",
+        saved_empty: "Nenhum negócio salvo ainda. Clique em 'Salvar Negócio' acima para comparar lado a lado.",
+        btn_load_deal: "📥 Carregar",
+        btn_del_deal: "🗑️ Excluir",
+        btn_export_json: "⬇️ Exportar JSON",
+        btn_import_json: "⬆️ Importar JSON",
+        m_th_metric: "Indicador",
+        m_row_ev: "Valor Negócio",
+        m_row_inv: "Investimento Total",
+        m_row_payback: "Payback",
+        m_row_dscr: "DSCR",
+        m_row_roi: "ROI Ano 1",
+        m_row_cf_debt: "CF Anual (Dívida)",
+        m_row_cf_free: "CF Anual (Livre)",
+        m_row_stress_dscr: "DSCR Estresse",
+        years_unit: " anos",
+        real_val_prefix: "Exato: ",
+        toast_saved: "Negócio salvo",
+        toast_loaded: "Negócio carregado",
+        toast_deleted: "Negócio excluído",
+        toast_copied: "Copiado para a área de transferência",
+        toast_exported: "Arquivo JSON exportado",
+        toast_imported: "Dados JSON importados",
+        toast_import_err: "Formato JSON inválido",
+        share_text: "Calculadora gratuita offline de valuation de pequenas empresas, múltiplos SDE, DSCR e payback!",
+        seo_h2_1: "Como calcular o valuation de pequenas empresas, DSCR e payback",
+        seo_p_1: "Avaliar o múltiplo sobre o SDE, o capital de giro inicial e a cobertura da dívida (DSCR) é essencial antes de fechar qualquer compra ou venda de empresa.",
+        seo_h3_1: "1. Múltiplos médios por setor",
+        seo_li_1: "Varejo e Alimentação (1.5x – 2.5x SDE): Avaliação conservadora devido a ponto comercial e equipe.",
+        seo_li_2: "E-Commerce e Web (2.0x – 3.0x SDE): Baixo custo fixo equilibrado pela variação de mídia paga.",
+        seo_li_3: "B2B e SaaS (3.0x – 5.0x SDE): Receita recorrente permite múltiplos mais altos.",
+        seo_h3_2: "2. Importância do DSCR e teste de estresse",
+        seo_p_2: "Bancos exigem DSCR acima de 1.20x. Nosso teste simula queda de 20% no lucro e alta de 2% nos juros.",
+        seo_h3_3: "3. Cálculo líquido do vendedor",
+        seo_p_3: "Desconta comissões, dívidas e impostos para revelar o valor real líquido e testar a viabilidade para o comprador.",
+        faq_h2: "Perguntas Frequentes (FAQ)",
+        faq_q1: "P1. Meus dados financeiros são enviados para algum servidor?",
+        faq_a1: "Não. Tudo roda localmente no seu navegador (LocalStorage) sem envio externo.",
+        faq_q2: "P2. Por que incluir capital de giro inicial no investimento total?",
+        faq_a2: "Para garantir caixa imediato para estoque e folha de pagamento, calculando um payback realista.",
+        faq_q3: "P3. Posso ocultar valores durante reuniões?",
+        faq_a3: "Sim, clique em 'Ocultar valores' no topo para borrar cifras e exibir apenas indicadores.",
+        bookmark_guide: "📌 Dica: Adicione esta ferramenta à tela inicial ou favoritos para acesso rápido em reuniões.",
+        privacy_link: "Política de Privacidade e Isenção",
+        footer_share: "Compartilhar esta ferramenta",
+        footer_disclaimer: "[Termos e Isenção de Responsabilidade] Os cálculos e gráficos são meramente informativos e não substituem consultoria contábil, fiscal ou jurídica."
+      },
+      fr: {
+        top_disclaimer: "*Tous les calculs (valorisation, DSCR, retour sur investissement, graphiques) sont indicatifs et ne garantissent pas les performances futures.",
+        app_title: "Simulateur Valorisation PME & ROI Acquisition v2",
+        app_subtitle: "Valorisation par multiples SDE, DSCR bancaire, délai de récupération et net vendeur",
+        btn_mask: "👁️ Masquer montants: OFF",
+        btn_mask_on: "🙈 Masquer montants: ON",
+        btn_share_header: "🔗 Partager",
+        sticky_b_1: "Valeur Entreprise",
+        sticky_b_2: "Invest. Total",
+        sticky_b_3: "Récupération",
+        sticky_b_4: "Ratio DSCR",
+        sticky_s_1: "Prix Demandé",
+        sticky_s_2: "Net Vendeur",
+        sticky_s_3: "Multiple Impl.",
+        sticky_s_4: "Taux Net",
+        mode_buyer: "🏢 Mode Acheteur (ROI & DSCR)",
+        mode_seller: "🤝 Mode Vendeur (Net Cession)",
+        lbl_currency: "Devise",
+        lbl_unit: "Unité",
+        unit_1: "× 1 (Exact)",
+        unit_1000: "× 1 000 (K)",
+        unit_10000: "× 10 000 (10K)",
+        lbl_deal_name: "Nom du Dossier",
+        ph_deal_name: "Ex: Café Centre-Ville / E-commerce B",
+        b_input_title: "📥 Données Financières d'Acquisition",
+        preset_heading: "⚡ Préréglages Sectoriels (Multiples moyens)",
+        preset_retail: "🏪 Commerce / Resto (2.0x)",
+        preset_ec: "🛒 E-Commerce / Web (2.5x)",
+        preset_saas: "🏢 B2B / SaaS (3.8x)",
+        confirm_preset: "Remplacer les valeurs actuelles par les références du secteur sélectionné ?",
+        toast_preset_applied: "Préréglage sectoriel appliqué",
+        b_lbl_profit: "Résultat d'Exploitation Annuel ou SDE",
+        b_lbl_multiple: "Multiple de Valorisation (x)",
+        b_lbl_netdebt: "Dette Nette (Dettes − Trésorerie)",
+        b_lbl_init_cost: "Frais Initiaux (Intermédiaire, Audit DD)",
+        b_lbl_working_cap: "Besoin en Fonds de Roulement Initial (BFR)",
+        b_lbl_depr: "Dotations aux Amortissements Annuelles",
+        b_lbl_capex: "Investissements de Maintien (CAPEX)",
+        b_lbl_tax: "Taux d'Imposition Effectif (%)",
+        b_lbl_loan: "Emprunt d'Acquisition",
+        b_lbl_rate: "Taux d'Intérêt Annuel (%)",
+        b_lbl_years: "Durée du Prêt (Ans)",
+        b_res_title: "📊 Résultats Simulation Acheteur",
+        b_res_ev: "Valeur Estimée de l'Entreprise",
+        b_res_total_inv_prefix: "Investissement Total (Valeur + Frais + BFR) : ",
+        b_res_payback: "Délai de Récupération (Payback)",
+        b_res_roi: "ROI Trésorerie Année 1",
+        b_res_cf_debt: "Cash-Flow Net Annuel (Avec Dette)",
+        b_res_cf_free: "Cash-Flow Libre (Après Dette)",
+        b_res_dscr: "Couverture de la Dette (DSCR)",
+        b_res_equity: "Apport Personnel Requis",
+        dscr_safe: "Zone Sûre (1.2x+)",
+        dscr_warn: "Vigilance (1.0x–1.19x)",
+        dscr_danger: "Déficit (<1.0x)",
+        dscr_nodebt: "Sans Emprunt",
+        b_stress_title: "⚠️ Test de Résistance (-20% Profit & +2.0% Taux)",
+        b_stress_dscr: "DSCR Dégradé :",
+        b_stress_cf: "Cash-Flow Annuel Dégradé :",
+        chart_title: "📈 Cash-Flow Cumulé sur 10 Ans & Seuil d'Amortissement",
+        chart_payback_yr: "Rentabilisé An {y}",
+        chart_payback_over: ">10 Ans (À revoir)",
+        chart_post_debt: "Hausse CF post-dette (+{pct}%)",
+        chart_breakeven_lbl: "Seuil Investissement Total",
+        acc_summary: "▶ Voir la Formule et le Détail du Cash-Flow",
+        bd_profit: "1. Résultat d'Exploitation / SDE",
+        bd_tax: "2. Impôts sur les Sociétés",
+        bd_depr: "3. Amortissements (+ Réintégration)",
+        bd_capex: "4. CAPEX de Maintien (− Déduction)",
+        bd_ocf: "5. Cash-Flow Disponible pour la Dette",
+        bd_debt_service: "6. Annuité d'Emprunt (Capital + Intérêts)",
+        bd_net_cf: "7. Cash-Flow Net Annuel (5 − 6)",
+        btn_save_deal: "💾 Enregistrer ce Dossier pour Comparer",
+        btn_copy_summary: "📄 Copier la Fiche Synthèse Banque",
+        btn_share_result: "🔗 Partager avec des Associés",
+        result_disclaimer: "*Mentions légales : Les valorisations, délais, DSCR et graphiques sont des estimations indicatives et ne garantissent ni accord bancaire ni profits futurs.",
+        s_input_title: "📤 Conditions de Cession & Calcul Net Vendeur",
+        s_lbl_price: "Prix de Cession Souhaité",
+        s_lbl_profit: "Dernier Résultat Annuel / SDE",
+        s_lbl_debt: "Dettes Existantes à Rembourser",
+        s_lbl_fee_rate: "Honoraires Intermédiaire M&A (%)",
+        s_lbl_basis: "Prix de Revient / Valeur Comptable",
+        s_lbl_tax: "Taux d'Imposition Plus-Value (%)",
+        s_res_title: "💰 Net Vendeur & Analyse du Multiple",
+        s_res_net: "Net Vendeur Final Après Impôts et Dettes",
+        s_res_net_ratio: "Taux net sur prix souhaité : ",
+        s_res_mult: "Multiple Implicite de Cession",
+        s_res_fee: "Honoraires Estimés",
+        s_res_tax: "Impôts Plus-Value Estimés",
+        s_res_debt: "Remboursement Dettes",
+        mult_fair: "Fourchette de Marché",
+        mult_high: "Prix Élevé (Financement Difficile)",
+        btn_transfer_to_buyer: "🔄 Tester ce Prix en Mode Acheteur (ROI & DSCR)",
+        btn_copy_seller: "📄 Copier la Fiche Net Vendeur",
+        toast_transferred: "Prix transféré vers le Mode Acheteur",
+        saved_title: "📁 Dossiers Enregistrés & Matrice Comparative",
+        view_list: "📋 Vue Liste",
+        view_matrix: "📊 Tableau Comparatif",
+        matrix_scroll_hint: "↔ Faites défiler horizontalement pour comparer",
+        saved_empty: "Aucun dossier enregistré. Cliquez sur « Enregistrer ce Dossier » ci-dessus pour comparer plusieurs cibles.",
+        btn_load_deal: "📥 Charger",
+        btn_del_deal: "🗑️ Supprimer",
+        btn_export_json: "⬇️ Exporter JSON",
+        btn_import_json: "⬆️ Importer JSON",
+        m_th_metric: "Indicateur",
+        m_row_ev: "Valeur Entreprise",
+        m_row_inv: "Investissement Total",
+        m_row_payback: "Récupération",
+        m_row_dscr: "DSCR",
+        m_row_roi: "ROI Année 1",
+        m_row_cf_debt: "CF Annuel (Dette)",
+        m_row_cf_free: "CF Annuel (Libre)",
+        m_row_stress_dscr: "DSCR Stress",
+        years_unit: " ans",
+        real_val_prefix: "Exact : ",
+        toast_saved: "Dossier enregistré",
+        toast_loaded: "Dossier chargé",
+        toast_deleted: "Dossier supprimé",
+        toast_copied: "Copié dans le presse-papiers",
+        toast_exported: "Fichier JSON exporté",
+        toast_imported: "Données JSON importées",
+        toast_import_err: "Format de fichier JSON invalide",
+        share_text: "Simulateur gratuit hors ligne de valorisation PME, multiples SDE, DSCR bancaire et ROI de reprise !",
+        seo_h2_1: "Comment calculer la valorisation d'une PME, le DSCR et le retour sur investissement",
+        seo_p_1: "Lors de la reprise d'une petite entreprise, évaluer le multiple de SDE, le fonds de roulement initial et la capacité de remboursement (DSCR) permet de sécuriser le montage financier.",
+        seo_h3_1: "1. Multiples moyens par secteur d'activité",
+        seo_li_1: "Commerce & Restauration (1.5x – 2.5x SDE) : Valorisation prudente liée au bail et au personnel.",
+        seo_li_2: "E-Commerce & Web (2.0x – 3.0x SDE) : Faibles charges fixes mais sensibilité aux coûts d'acquisition.",
+        seo_li_3: "B2B & SaaS (3.0x – 5.0x SDE) : Revenus récurrents justifiant des multiples plus élevés.",
+        seo_h3_2: "2. Importance du DSCR et du test de résistance",
+        seo_p_2: "Les banques exigent généralement un DSCR supérieur à 1.20x. Notre test simule une baisse de 20% des bénéfices et une hausse de 2% des taux.",
+        seo_h3_3: "3. Calcul du net vendeur",
+        seo_p_3: "Déduit les honoraires, dettes et impôts pour connaître le produit net réel et vérifier la finançabilité côté acheteur.",
+        faq_h2: "Questions Fréquentes (FAQ)",
+        faq_q1: "Q1. Mes données financières sont-elles envoyées sur un serveur ?",
+        faq_a1: "Non. Tout est calculé et stocké localement dans votre navigateur (LocalStorage) sans aucune transmission.",
+        faq_q2: "Q2. Pourquoi inclure le BFR initial dans l'investissement total ?",
+        faq_a2: "Pour couvrir les stocks et salaires dès le premier jour et obtenir un délai de récupération réaliste.",
+        faq_q3: "Q3. Puis-je masquer les montants lors d'un rendez-vous ?",
+        faq_a3: "Oui, cliquez sur « Masquer montants » en haut pour flouter les chiffres et n'afficher que les ratios.",
+        bookmark_guide: "📌 Astuce : Ajoutez cet outil à l'écran d'accueil ou aux favoris pour y accéder rapidement en rendez-vous.",
+        privacy_link: "Politique de Confidentialité & Mentions Légales",
+        footer_share: "Partager cet outil",
+        footer_disclaimer: "[Conditions & Mentions Légales] Les résultats et graphiques sont fournis à titre indicatif et ne constituent pas un conseil financier, fiscal ou juridique."
+      },
+      de: {
+        top_disclaimer: "*Alle Berechnungen (Unternehmenswert, DSCR, Amortisation, Diagramme) sind unverbindliche Schätzungen ohne Gewähr für zukünftige Erträge.",
+        app_title: "KMU-Bewertung & Firmenkauf ROI-Rechner v2",
+        app_subtitle: "SDE-Multiplikator-Bewertung, Kredit-DSCR, Amortisationsdauer & Netto-Verkaufserlös",
+        btn_mask: "👁️ Beträge verbergen: AUS",
+        btn_mask_on: "🙈 Beträge verbergen: EIN",
+        btn_share_header: "🔗 Teilen",
+        sticky_b_1: "Unternehmenswert",
+        sticky_b_2: "Gesamtinvest.",
+        sticky_b_3: "Amortisation",
+        sticky_b_4: "DSCR-Deckung",
+        sticky_s_1: "Angebotspreis",
+        sticky_s_2: "Netto-Erlös",
+        sticky_s_3: "Impl. Multiple",
+        sticky_s_4: "Nettoquote",
+        mode_buyer: "🏢 Käufer-Modus (ROI & DSCR)",
+        mode_seller: "🤝 Verkäufer-Modus (Nettoerlös)",
+        lbl_currency: "Währung",
+        lbl_unit: "Einheit",
+        unit_1: "× 1 (Exakt)",
+        unit_1000: "× 1.000 (Tsd.)",
+        unit_10000: "× 10.000 (10K)",
+        lbl_deal_name: "Projektname (Notiz / Vergleich)",
+        ph_deal_name: "z.B. Café Innenstadt / Online-Shop B",
+        b_input_title: "📥 Finanzdaten für Unternehmenskauf",
+        preset_heading: "⚡ Branchen-Presets (Typische Multiplikatoren)",
+        preset_retail: "🏪 Einzelhandel / Gastro (2.0x)",
+        preset_ec: "🛒 E-Commerce / Web (2.5x)",
+        preset_saas: "🏢 B2B / SaaS (3.8x)",
+        confirm_preset: "Aktuelle Eingaben mit den Richtwerten der gewählten Branche überschreiben?",
+        toast_preset_applied: "Branchen-Preset angewendet",
+        b_lbl_profit: "Jährlicher Betriebsgewinn oder SDE",
+        b_lbl_multiple: "Bewertungs-Multiplikator (x)",
+        b_lbl_netdebt: "Nettofinanzverbindlichkeiten (Schulden − Kasse)",
+        b_lbl_init_cost: "Erwerbsnebenkosten (Makler, Due Diligence)",
+        b_lbl_working_cap: "Anfängliches Betriebskapital (Working Capital)",
+        b_lbl_depr: "Jährliche Abschreibungen (AfA)",
+        b_lbl_capex: "Jährliche Erhaltungsinvestitionen (CAPEX)",
+        b_lbl_tax: "Effektiver Steuersatz (%)",
+        b_lbl_loan: "Akquisitionskredit (Darlehen)",
+        b_lbl_rate: "Zinssatz (% p.a.)",
+        b_lbl_years: "Kreditlaufzeit (Jahre)",
+        b_res_title: "📊 Ergebnisse Käufer-Simulation",
+        b_res_ev: "Geschätzter Unternehmenswert",
+        b_res_total_inv_prefix: "Gesamtinvestition (Wert + Nebenkosten + Working Cap): ",
+        b_res_payback: "Amortisationsdauer (Payback)",
+        b_res_roi: "Cash-ROI Jahr 1",
+        b_res_cf_debt: "Jährl. Netto-CF (Während Kredit)",
+        b_res_cf_free: "Jährl. Free-CF (Nach Tilgung)",
+        b_res_dscr: "Schuldendienstdeckung (DSCR)",
+        b_res_equity: "Erforderliches Eigenkapital",
+        dscr_safe: "Sicherer Bereich (1.2x+)",
+        dscr_warn: "Knapp (1.0x–1.19x)",
+        dscr_danger: "Unterdeckung (<1.0x)",
+        dscr_nodebt: "Ohne Kredit",
+        b_stress_title: "⚠️ Stresstest (-20% Gewinn & +2.0% Zinsanstieg)",
+        b_stress_dscr: "Stress-DSCR:",
+        b_stress_cf: "Stress-CF p.a.:",
+        chart_title: "📈 10-Jahres Kumulierter Cashflow & Amortisation",
+        chart_payback_yr: "Amortisiert in Jahr {y}",
+        chart_payback_over: ">10 Jahre (Prüfen)",
+        chart_post_debt: "CF-Sprung tilgungsfrei (+{pct}%)",
+        chart_breakeven_lbl: "Gesamtinvestitionslinie",
+        acc_summary: "▶ Berechnungsformel & Cashflow-Details anzeigen",
+        bd_profit: "1. Betriebsgewinn / SDE",
+        bd_tax: "2. Ertragsteuern",
+        bd_depr: "3. Abschreibungen (+ Hinzurechnung)",
+        bd_capex: "4. Erhaltungs-CAPEX (− Abzug)",
+        bd_ocf: "5. Cashflow für Schuldendienst",
+        bd_debt_service: "6. Jährlicher Kapitaldienst (Tilgung+Zins)",
+        bd_net_cf: "7. Jährlicher Netto-Cashflow (5 − 6)",
+        btn_save_deal: "💾 Projekt für Vergleich speichern",
+        btn_copy_summary: "📄 Bank-Zusammenfassung kopieren",
+        btn_share_result: "🔗 Mit Partnern teilen",
+        result_disclaimer: "*Haftungsausschluss: Unternehmenswert, Amortisation, DSCR und Diagramme sind unverbindliche Modellrechnungen und garantieren keine Kreditbewilligung.",
+        s_input_title: "📤 Verkaufsdaten & Nettoerlös-Berechnung",
+        s_lbl_price: "Angestrebter Verkaufspreis",
+        s_lbl_profit: "Letzter Jahresgewinn / SDE",
+        s_lbl_debt: "Abzulösende Bestehende Kredite",
+        s_lbl_fee_rate: "M&A-Maklerprovision (%)",
+        s_lbl_basis: "Anschaffungskosten / Buchwertabzug",
+        s_lbl_tax: "Veräußerungsgewinnsteuer (%)",
+        s_res_title: "💰 Netto-Verkaufserlös & Multiplikator-Check",
+        s_res_net: "Endgültiger Nettoerlös nach Steuern & Schulden",
+        s_res_net_ratio: "Nettoquote vom Verkaufspreis: ",
+        s_res_mult: "Impliziter Verkaufsmultiplikator",
+        s_res_fee: "Geschätzte Maklergebühr",
+        s_res_tax: "Geschätzte Steuern",
+        s_res_debt: "Kreditablösung",
+        mult_fair: "Marktüblicher Bereich",
+        mult_high: "Hoher Preis (Schwer finanzierbar)",
+        btn_transfer_to_buyer: "🔄 Angebotspreis im Käufer-Modus prüfen (ROI & DSCR)",
+        btn_copy_seller: "📄 Verkäufer-Übersicht kopieren",
+        toast_transferred: "Verkaufspreis in den Käufer-Modus übertragen",
+        saved_title: "📁 Gespeicherte Projekte & Vergleichsmatrix",
+        view_list: "📋 Listenansicht",
+        view_matrix: "📊 Vergleichstabelle",
+        matrix_scroll_hint: "↔ Horizontal scrollen zum Vergleichen",
+        saved_empty: "Noch keine Projekte gespeichert. Klicken Sie oben auf 'Projekt speichern', um mehrere Angebote zu vergleichen.",
+        btn_load_deal: "📥 Laden",
+        btn_del_deal: "🗑️ Löschen",
+        btn_export_json: "⬇️ JSON exportieren",
+        btn_import_json: "⬆️ JSON importieren",
+        m_th_metric: "Kennzahl",
+        m_row_ev: "Unternehmenswert",
+        m_row_inv: "Gesamtinvestition",
+        m_row_payback: "Amortisation",
+        m_row_dscr: "DSCR",
+        m_row_roi: "ROI Jahr 1",
+        m_row_cf_debt: "CF p.a. (Kredit)",
+        m_row_cf_free: "CF p.a. (Frei)",
+        m_row_stress_dscr: "Stress-DSCR",
+        years_unit: " Jahre",
+        real_val_prefix: "Exakt: ",
+        toast_saved: "Projekt gespeichert",
+        toast_loaded: "Projekt geladen",
+        toast_deleted: "Projekt gelöscht",
+        toast_copied: "In die Zwischenablage kopiert",
+        toast_exported: "JSON-Datei exportiert",
+        toast_imported: "JSON-Daten importiert",
+        toast_import_err: "Ungültiges JSON-Dateiformat",
+        share_text: "Kostenloser Offline-Rechner für KMU-Bewertung, SDE-Multiplikatoren, Kredit-DSCR und Amortisation!",
+        seo_h2_1: "KMU-Bewertung, DSCR und Amortisationsdauer richtig berechnen",
+        seo_p_1: "Beim Kauf oder Verkauf eines kleinen Unternehmens entscheidet das Verhältnis von Kaufpreis zu SDE (Betriebsgewinn inkl. Inhabergehalt), anfänglichem Betriebskapital und Schuldendienstdeckung (DSCR) über den Erfolg.",
+        seo_h3_1: "1. Übliche Multiplikatoren nach Branche",
+        seo_li_1: "Einzelhandel & Gastronomie (1.5x – 2.5x SDE): Konservative Bewertung wegen Standort- und Personalbindung.",
+        seo_li_2: "E-Commerce & Web (2.0x – 3.0x SDE): Niedrige Fixkosten bei gleichzeitigem Plattform- und Werberisiko.",
+        seo_li_3: "B2B & SaaS (3.0x – 5.0x SDE): Wiederkehrende Umsätze rechtfertigen höhere Multiplikatoren.",
+        seo_h3_2: "2. Bedeutung von DSCR und Stresstest",
+        seo_p_2: "Banken verlangen meist einen DSCR von mindestens 1.20x. Unser Stresstest prüft -20% Gewinn und +2% Zinsen.",
+        seo_h3_3: "3. Nettoerlös für Verkäufer",
+        seo_p_3: "Berechnet den tatsächlichen Zufluss nach Provisionen, Kreditablösung und Steuern und prüft die Finanzierbarkeit für Käufer.",
+        faq_h2: "Häufig gestellte Fragen (FAQ)",
+        faq_q1: "F1. Werden meine Finanzdaten an einen Server gesendet?",
+        faq_a1: "Nein. Alle Berechnungen erfolgen ausschließlich lokal in Ihrem Browser (LocalStorage).",
+        faq_q2: "F2. Warum wird anfängliches Betriebskapital einbezogen?",
+        faq_a2: "Für Warenlager und Löhne ab Tag 1 wird Liquidität benötigt, was eine realistische Amortisationszeit ergibt.",
+        faq_q3: "F3. Kann ich Beträge in Gesprächen verbergen?",
+        faq_a3: "Ja, nutzen Sie oben den Button 'Beträge verbergen', um Zahlen unscharf zu stellen.",
+        bookmark_guide: "📌 Tipp: Fügen Sie dieses Tool zum Startbildschirm oder den Lesezeichen hinzu, um es in Verhandlungen sofort parat zu haben.",
+        privacy_link: "Datenschutz & Haftungsausschluss",
+        footer_share: "Dieses Tool teilen",
+        footer_disclaimer: "[Nutzungsbedingungen & Haftungsausschluss] Alle Berechnungen und Diagramme dienen nur zur Information und ersetzen keine Steuer-, Rechts- oder Finanzberatung."
+      }
+    };
+// =========================================================================
+    // 2. STATE & INITIALIZATION
+    // =========================================================================
+    const STORAGE_KEY_STATE = "ma_sim_v2_state";
+    const STORAGE_KEY_DEALS = "ma_sim_v2_deals";
+    const STORAGE_KEY_LANG = "ma_sim_v2_lang";
+
+    const CURRENCY_SYMBOLS = {
+      JPY: "¥",
+      USD: "$",
+      EUR: "€",
+      GBP: "£",
+      KRW: "₩",
+      CNY: "¥"
+    };
+
+    let currentLang = "ja";
+    let currentMode = "buyer";
+    let currentSavedView = "list";
+    let isMasked = false;
+    let savedDeals = [];
+    let latestBuyerCalc = null;
+    let latestSellerCalc = null;
+
+    function t(key) {
+      const dict = translations[currentLang] || translations.en;
+      return dict[key] || translations.en[key] || key;
+    }
+
+    function detectSystemLanguage() {
+      const navLang = (navigator.language || "en").toLowerCase();
+      if (navLang.startsWith("ja")) return "ja";
+      if (navLang.startsWith("zh")) return "zh";
+      if (navLang.startsWith("ko")) return "ko";
+      if (navLang.startsWith("es")) return "es";
+      if (navLang.startsWith("pt")) return "pt";
+      if (navLang.startsWith("fr")) return "fr";
+      if (navLang.startsWith("de")) return "de";
+      return "en";
+    }
+
+    function changeLanguage(selected) {
+      localStorage.setItem(STORAGE_KEY_LANG, selected);
+      currentLang = selected === "auto" ? detectSystemLanguage() : selected;
+      document.documentElement.lang = currentLang;
+      applyTranslations();
+      recalculateAll();
+      renderSavedDeals();
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "btn_mask") {
+          el.textContent = isMasked ? t("btn_mask_on") : t("btn_mask");
+        } else {
+          el.textContent = t(key);
+        }
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.placeholder = t(key);
+      });
+    }
+
+    // =========================================================================
+    // 3. HELPERS (SAFE NUMBER PARSING, FORMATTING, TOAST, MASK, SHARE)
+    // =========================================================================
+    function getNum(id) {
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      const val = parseFloat(el.value);
+      return Number.isFinite(val) ? val : 0;
+    }
+
+    function formatMoney(rawAmount, currencyCode) {
+      const cur = currencyCode || document.getElementById("currencySelect").value || "JPY";
+      const sym = CURRENCY_SYMBOLS[cur] || "";
+      const absVal = Math.abs(rawAmount);
+      const sign = rawAmount < 0 ? "-" : "";
+      const decimals = (cur === "JPY" || cur === "KRW") ? 0 : 0;
+      const formatted = absVal.toLocaleString(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      return `${sign}${sym}${formatted}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function toggleMask() {
+      isMasked = !isMasked;
+      document.body.classList.toggle("masked", isMasked);
+      const btn = document.getElementById("btnMaskToggle");
+      btn.classList.toggle("active", isMasked);
+      btn.textContent = isMasked ? t("btn_mask_on") : t("btn_mask");
+    }
+
+    async function shareApp() {
+      const shareData = {
+        title: t("app_title"),
+        text: t("share_text"),
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (e) {
+          // Fallback to clipboard if cancelled or unsupported
+        }
+      }
+      copyTextToClipboard(`${t("app_title")}\n${t("share_text")}\n${window.location.href}`);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(t("toast_copied"));
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(t("toast_copied"));
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 4. MODE SWITCHING, PRESETS & SELLER -> BUYER TRANSFER
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById("buyerSection").style.display = mode === "buyer" ? "grid" : "none";
+      document.getElementById("sellerSection").style.display = mode === "seller" ? "grid" : "none";
+      document.getElementById("tabBuyer").classList.toggle("active", mode === "buyer");
+      document.getElementById("tabSeller").classList.toggle("active", mode === "seller");
+      updateStickyBar();
+      saveStateToLocal();
+    }
+
+    function applyPreset(type) {
+      if (!confirm(t("confirm_preset"))) return;
+      const unit = parseFloat(document.getElementById("unitSelect").value) || 1;
+      // Base values defined in 10,000-unit scale, adjusted smoothly for current unit
+      const scale = 10000 / unit;
+      if (type === "retail") {
+        document.getElementById("bProfit").value = Math.round(800 * scale);
+        document.getElementById("bMultiple").value = 2.0;
+        document.getElementById("bNetDebt").value = 0;
+        document.getElementById("bInitCost").value = Math.round(200 * scale);
+        document.getElementById("bWorkingCap").value = Math.round(150 * scale);
+        document.getElementById("bDepr").value = Math.round(100 * scale);
+        document.getElementById("bCapex").value = Math.round(80 * scale);
+        document.getElementById("bLoanAmount").value = Math.round(1200 * scale);
+        document.getElementById("bInterestRate").value = 2.5;
+        document.getElementById("bLoanYears").value = 7;
+      } else if (type === "ec") {
+        document.getElementById("bProfit").value = Math.round(1200 * scale);
+        document.getElementById("bMultiple").value = 2.5;
+        document.getElementById("bNetDebt").value = 0;
+        document.getElementById("bInitCost").value = Math.round(300 * scale);
+        document.getElementById("bWorkingCap").value = Math.round(250 * scale);
+        document.getElementById("bDepr").value = Math.round(50 * scale);
+        document.getElementById("bCapex").value = Math.round(30 * scale);
+        document.getElementById("bLoanAmount").value = Math.round(2000 * scale);
+        document.getElementById("bInterestRate").value = 2.8;
+        document.getElementById("bLoanYears").value = 5;
+      } else if (type === "saas") {
+        document.getElementById("bProfit").value = Math.round(2000 * scale);
+        document.getElementById("bMultiple").value = 3.8;
+        document.getElementById("bNetDebt").value = 0;
+        document.getElementById("bInitCost").value = Math.round(600 * scale);
+        document.getElementById("bWorkingCap").value = Math.round(400 * scale);
+        document.getElementById("bDepr").value = Math.round(120 * scale);
+        document.getElementById("bCapex").value = Math.round(80 * scale);
+        document.getElementById("bLoanAmount").value = Math.round(4500 * scale);
+        document.getElementById("bInterestRate").value = 2.2;
+        document.getElementById("bLoanYears").value = 7;
+      }
+      onInputChanged();
+      showToast(t("toast_preset_applied"));
+    }
+
+    function transferSellerToBuyer() {
+      const askPriceUnit = getNum("sAskPrice");
+      const sProfitUnit = getNum("sProfit");
+      const impliedMult = sProfitUnit > 0 ? +(askPriceUnit / sProfitUnit).toFixed(2) : 2.5;
+
+      document.getElementById("bProfit").value = sProfitUnit;
+      document.getElementById("bMultiple").value = impliedMult;
+      document.getElementById("bNetDebt").value = 0;
+
+      switchMode("buyer");
+      onInputChanged();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(t("toast_transferred"));
+    }
+
+    // =========================================================================
+    // 5. CORE FINANCIAL CALCULATIONS (BUYER & SELLER)
+    // =========================================================================
+    function calcAnnualDebtService(principal, annualRatePct, years) {
+      if (principal <= 0 || years <= 0) return 0;
+      const r = (annualRatePct / 100) / 12;
+      const n = years * 12;
+      if (r === 0) return principal / years;
+      const monthly = principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      return monthly * 12;
+    }
+
+    function updateRealPreviews() {
+      const unit = parseFloat(document.getElementById("unitSelect").value) || 1;
+      const cur = document.getElementById("currencySelect").value;
+      const ids = [
+        "bProfit", "bNetDebt", "bInitCost", "bWorkingCap",
+        "bDepr", "bCapex", "bLoanAmount",
+        "sAskPrice", "sProfit", "sDebtRepay", "sCostBasis"
+      ];
+      ids.forEach(id => {
+        const prevEl = document.getElementById("prev_" + id);
+        if (!prevEl) return;
+        const raw = getNum(id) * unit;
+        prevEl.textContent = unit > 1 ? `${t("real_val_prefix")}${formatMoney(raw, cur)}` : "";
+      });
+    }
+
+    function calculateBuyer() {
+      const unit = parseFloat(document.getElementById("unitSelect").value) || 1;
+      const cur = document.getElementById("currencySelect").value;
+
+      const profit = getNum("bProfit") * unit;
+      const multiple = Math.max(0, getNum("bMultiple"));
+      const netDebt = getNum("bNetDebt") * unit;
+      const initCost = Math.max(0, getNum("bInitCost") * unit);
+      const workingCap = Math.max(0, getNum("bWorkingCap") * unit);
+      const depr = Math.max(0, getNum("bDepr") * unit);
+      const capex = Math.max(0, getNum("bCapex") * unit);
+      const taxRate = Math.min(100, Math.max(0, getNum("bTaxRate"))) / 100;
+      const loanAmount = Math.max(0, getNum("bLoanAmount") * unit);
+      const interestRate = Math.max(0, getNum("bInterestRate"));
+      const loanYears = Math.max(1, Math.round(getNum("bLoanYears") || 1));
+
+      // Valuation & Total Investment (v2 includes Working Capital)
+      const enterpriseValue = profit * multiple;
+      const equityValue = Math.max(0, enterpriseValue - netDebt);
+      const totalInvestment = equityValue + initCost + workingCap;
+      const requiredEquity = Math.max(0, totalInvestment - loanAmount);
+
+      // Operating Cash Flow (Debt Service Capacity)
+      const taxAmount = Math.max(0, profit * taxRate);
+      const afterTaxProfit = profit - taxAmount;
+      const ocf = afterTaxProfit + depr - capex;
+
+      // Debt Service & Free Cash Flows
+      const annualDebtService = calcAnnualDebtService(loanAmount, interestRate, loanYears);
+      const netCFDuringLoan = ocf - annualDebtService;
+      const netCFPostLoan = ocf;
+
+      // DSCR
+      const dscr = annualDebtService > 0 ? (ocf / annualDebtService) : Infinity;
+
+      // Year 1 Cash ROI (Total Investment basis)
+      const year1ROI = totalInvestment > 0 ? ((netCFDuringLoan / totalInvestment) * 100) : 0;
+
+      // Exact Payback Period simulation (year-by-year up to 30 yrs)
+      let cumCF = 0;
+      let paybackYears = null;
+      const yearlySeries = [];
+      for (let y = 1; y <= 10; y++) {
+        const cfThisYear = (y <= loanYears) ? netCFDuringLoan : netCFPostLoan;
+        const prevCum = cumCF;
+        cumCF += cfThisYear;
+        yearlySeries.push({ year: y, cf: cfThisYear, cum: cumCF });
+        if (paybackYears === null && cumCF >= totalInvestment && cfThisYear > 0) {
+          const needed = totalInvestment - prevCum;
+          paybackYears = (y - 1) + (needed / cfThisYear);
+        }
+      }
+      // If > 10 years, estimate remaining years using post-loan CF
+      if (paybackYears === null && totalInvestment > 0) {
+        let simCum = cumCF;
+        for (let y = 11; y <= 30; y++) {
+          const cfThisYear = (y <= loanYears) ? netCFDuringLoan : netCFPostLoan;
+          const prevCum = simCum;
+          simCum += cfThisYear;
+          if (simCum >= totalInvestment && cfThisYear > 0) {
+            const needed = totalInvestment - prevCum;
+            paybackYears = (y - 1) + (needed / cfThisYear);
+            break;
+          }
+        }
+      }
+
+      // Stress Test (-20% Profit, +2.0% Interest Rate)
+      const stressProfit = profit * 0.8;
+      const stressTax = Math.max(0, stressProfit * taxRate);
+      const stressOCF = (stressProfit - stressTax) + depr - capex;
+      const stressDebtService = calcAnnualDebtService(loanAmount, interestRate + 2.0, loanYears);
+      const stressNetCF = stressOCF - stressDebtService;
+      const stressDSCR = stressDebtService > 0 ? (stressOCF / stressDebtService) : Infinity;
+
+      latestBuyerCalc = {
+        cur, unit, profit, multiple, netDebt, initCost, workingCap,
+        depr, capex, taxRate, loanAmount, interestRate, loanYears,
+        equityValue, totalInvestment, requiredEquity,
+        taxAmount, ocf, annualDebtService, netCFDuringLoan, netCFPostLoan,
+        dscr, year1ROI, paybackYears, yearlySeries,
+        stressNetCF, stressDSCR
+      };
+
+      // Update UI
+      document.getElementById("resBuyerEV").textContent = formatMoney(equityValue, cur);
+      document.getElementById("resBuyerTotalInv").textContent =
+        `${t("b_res_total_inv_prefix")}${formatMoney(totalInvestment, cur)}`;
+
+      const paybackText = (paybackYears !== null && paybackYears <= 30)
+        ? `${paybackYears.toFixed(1)}${t("years_unit")}`
+        : "> 30" + t("years_unit");
+      document.getElementById("resBuyerPayback").textContent = paybackText;
+      document.getElementById("resBuyerROI").textContent = `${year1ROI.toFixed(1)}%`;
+      document.getElementById("resBuyerCFDebt").textContent = formatMoney(netCFDuringLoan, cur);
+      document.getElementById("resBuyerCFFree").textContent = formatMoney(netCFPostLoan, cur);
+      document.getElementById("resBuyerEquity").textContent = formatMoney(requiredEquity, cur);
+
+      const dscrEl = document.getElementById("resBuyerDSCR");
+      const badgeEl = document.getElementById("resBuyerDSCRBadge");
+      if (!Number.isFinite(dscr)) {
+        dscrEl.textContent = "∞";
+        badgeEl.innerHTML = `<span class="badge badge-ok">${t("dscr_nodebt")}</span>`;
+      } else {
+        dscrEl.textContent = `${dscr.toFixed(2)}x`;
+        if (dscr >= 1.2) {
+          badgeEl.innerHTML = `<span class="badge badge-ok">${t("dscr_safe")}</span>`;
+        } else if (dscr >= 1.0) {
+          badgeEl.innerHTML = `<span class="badge badge-warn">${t("dscr_warn")}</span>`;
+        } else {
+          badgeEl.innerHTML = `<span class="badge badge-danger">${t("dscr_danger")}</span>`;
+        }
+      }
+
+      document.getElementById("resStressDSCR").textContent =
+        Number.isFinite(stressDSCR) ? `${stressDSCR.toFixed(2)}x` : "∞";
+      document.getElementById("resStressCF").textContent = formatMoney(stressNetCF, cur);
+
+      // Breakdown Accordion
+      document.getElementById("calcBreakdownBody").innerHTML = `
+        <div class="breakdown-row"><span>${t("bd_profit")}</span><span class="maskable">${formatMoney(profit, cur)}</span></div>
+        <div class="breakdown-row"><span>${t("bd_tax")}</span><span class="maskable">-${formatMoney(taxAmount, cur)}</span></div>
+        <div class="breakdown-row"><span>${t("bd_depr")}</span><span class="maskable">+${formatMoney(depr, cur)}</span></div>
+        <div class="breakdown-row"><span>${t("bd_capex")}</span><span class="maskable">-${formatMoney(capex, cur)}</span></div>
+        <div class="breakdown-row"><span>${t("bd_ocf")}</span><span class="maskable">${formatMoney(ocf, cur)}</span></div>
+        <div class="breakdown-row"><span>${t("bd_debt_service")}</span><span class="maskable">-${formatMoney(annualDebtService, cur)}</span></div>
+        <div class="breakdown-row"><span>${t("bd_net_cf")}</span><span class="maskable">${formatMoney(netCFDuringLoan, cur)}</span></div>
+      `;
+
+      // Chart Badges & Pure SVG Chart
+      const pbBadge = document.getElementById("chartPaybackBadge");
+      if (paybackYears !== null && paybackYears <= 10) {
+        pbBadge.className = "badge badge-ok";
+        pbBadge.textContent = t("chart_payback_yr").replace("{y}", Math.ceil(paybackYears));
+      } else {
+        pbBadge.className = "badge badge-warn";
+        pbBadge.textContent = t("chart_payback_over");
+      }
+
+      const surgeBadge = document.getElementById("chartPostDebtBadge");
+      if (netCFDuringLoan > 0 && netCFPostLoan > netCFDuringLoan && loanYears < 10) {
+        const pct = Math.round(((netCFPostLoan - netCFDuringLoan) / netCFDuringLoan) * 100);
+        surgeBadge.style.display = "inline-block";
+        surgeBadge.textContent = t("chart_post_debt").replace("{pct}", pct);
+      } else {
+        surgeBadge.style.display = "none";
+      }
+
+      renderCumulativeChart(yearlySeries, totalInvestment, loanYears);
+    }
+
+    // =========================================================================
+    // 6. LIGHTWEIGHT STATIC PURE SVG CUMULATIVE CASH FLOW CHART
+    // =========================================================================
+    function renderCumulativeChart(series, totalInv, loanYears) {
+      const container = document.getElementById("cfSvgContainer");
+      const w = 520;
+      const h = 190;
+      const padL = 16;
+      const padR = 16;
+      const padT = 22;
+      const padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const values = series.map(d => d.cum).concat([totalInv, 0]);
+      const maxVal = Math.max(...values, 1);
+      const minVal = Math.min(...values, 0);
+      const span = (maxVal - minVal) || 1;
+
+      const yPos = val => padT + plotH - ((val - minVal) / span) * plotH;
+      const zeroY = yPos(0);
+      const invY = yPos(totalInv);
+
+      const barGap = plotW / 10;
+      const barW = Math.max(18, barGap * 0.62);
+
+      let barsSvg = "";
+      let labelsSvg = "";
+      series.forEach((d, idx) => {
+        const x = padL + idx * barGap + (barGap - barW) / 2;
+        const valY = yPos(d.cum);
+        const top = Math.min(valY, zeroY);
+        const height = Math.max(2, Math.abs(zeroY - valY));
+        const isRecovered = d.cum >= totalInv;
+        const isPostDebt = d.year > loanYears;
+        const fill = isRecovered ? "#0d9488" : (isPostDebt ? "#1d5fa3" : "#64748b");
+
+        barsSvg += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${barW.toFixed(1)}" height="${height.toFixed(1)}" rx="3" fill="${fill}" opacity="0.88" />`;
+        labelsSvg += `<text x="${(x + barW / 2).toFixed(1)}" y="${h - 8}" font-size="11" fill="#475569" text-anchor="middle">${d.year}Y</text>`;
+      });
+
+      const breakevenLine = `
+        <line x1="${padL}" y1="${invY.toFixed(1)}" x2="${w - padR}" y2="${invY.toFixed(1)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" />
+        <text x="${w - padR}" y="${Math.max(13, invY - 5).toFixed(1)}" font-size="11" font-weight="700" fill="#dc2626" text-anchor="end">${t("chart_breakeven_lbl")}</text>
+      `;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="10-Year Cumulative Cash Flow Chart">
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
+          ${barsSvg}
+          ${breakevenLine}
+          ${labelsSvg}
+        </svg>
+      `;
+    }
+
+    function calculateSeller() {
+      const unit = parseFloat(document.getElementById("unitSelect").value) || 1;
+      const cur = document.getElementById("currencySelect").value;
+
+      const askPrice = Math.max(0, getNum("sAskPrice") * unit);
+      const profit = Math.max(0, getNum("sProfit") * unit);
+      const debtRepay = Math.max(0, getNum("sDebtRepay") * unit);
+      const feeRate = Math.max(0, getNum("sBrokerFeeRate")) / 100;
+      const costBasis = Math.max(0, getNum("sCostBasis") * unit);
+      const taxRate = Math.max(0, getNum("sCapGainTaxRate")) / 100;
+
+      const brokerFee = askPrice * feeRate;
+      const taxableGain = Math.max(0, askPrice - brokerFee - costBasis);
+      const capGainTax = taxableGain * taxRate;
+      const netProceeds = askPrice - brokerFee - debtRepay - capGainTax;
+      const netRatio = askPrice > 0 ? (netProceeds / askPrice) * 100 : 0;
+      const impliedMult = profit > 0 ? (askPrice / profit) : 0;
+
+      latestSellerCalc = {
+        cur, askPrice, profit, debtRepay, brokerFee, capGainTax, netProceeds, netRatio, impliedMult
+      };
+
+      document.getElementById("resSellerNet").textContent = formatMoney(netProceeds, cur);
+      document.getElementById("resSellerNetRatio").textContent =
+        `${t("s_res_net_ratio")}${netRatio.toFixed(1)}%`;
+      document.getElementById("resSellerMult").textContent = `${impliedMult.toFixed(2)}x`;
+      document.getElementById("resSellerFee").textContent = formatMoney(brokerFee, cur);
+      document.getElementById("resSellerTax").textContent = formatMoney(capGainTax, cur);
+      document.getElementById("resSellerDebt").textContent = formatMoney(debtRepay, cur);
+
+      const multBadge = document.getElementById("resSellerMultBadge");
+      if (impliedMult > 4.5) {
+        multBadge.innerHTML = `<span class="badge badge-warn">${t("mult_high")}</span>`;
+      } else {
+        multBadge.innerHTML = `<span class="badge badge-ok">${t("mult_fair")}</span>`;
+      }
+    }
+
+    function updateStickyBar() {
+      if (currentMode === "buyer" && latestBuyerCalc) {
+        const b = latestBuyerCalc;
+        document.getElementById("stickyLabel1").textContent = t("sticky_b_1");
+        document.getElementById("stickyVal1").textContent = formatMoney(b.equityValue, b.cur);
+        document.getElementById("stickyLabel2").textContent = t("sticky_b_2");
+        document.getElementById("stickyVal2").textContent = formatMoney(b.totalInvestment, b.cur);
+        document.getElementById("stickyLabel3").textContent = t("sticky_b_3");
+        document.getElementById("stickyVal3").textContent =
+          (b.paybackYears !== null && b.paybackYears <= 30) ? `${b.paybackYears.toFixed(1)}${t("years_unit")}` : ">30" + t("years_unit");
+        document.getElementById("stickyLabel4").textContent = t("sticky_b_4");
+        document.getElementById("stickyVal4").textContent = Number.isFinite(b.dscr) ? `${b.dscr.toFixed(2)}x` : "∞";
+      } else if (currentMode === "seller" && latestSellerCalc) {
+        const s = latestSellerCalc;
+        document.getElementById("stickyLabel1").textContent = t("sticky_s_1");
+        document.getElementById("stickyVal1").textContent = formatMoney(s.askPrice, s.cur);
+        document.getElementById("stickyLabel2").textContent = t("sticky_s_2");
+        document.getElementById("stickyVal2").textContent = formatMoney(s.netProceeds, s.cur);
+        document.getElementById("stickyLabel3").textContent = t("sticky_s_3");
+        document.getElementById("stickyVal3").textContent = `${s.impliedMult.toFixed(2)}x`;
+        document.getElementById("stickyLabel4").textContent = t("sticky_s_4");
+        document.getElementById("stickyVal4").textContent = `${s.netRatio.toFixed(1)}%`;
+      }
+    }
+
+    function recalculateAll() {
+      updateRealPreviews();
+      calculateBuyer();
+      calculateSeller();
+      updateStickyBar();
+    }
+
+    function onInputChanged() {
+      recalculateAll();
+      saveStateToLocal();
+    }
+
+    // =========================================================================
+    // 7. SUMMARY SHEET COPY (INCLUDES STRESS TEST FOR BANK INTERVIEWS)
+    // =========================================================================
+    function copyDealSummary() {
+      if (!latestBuyerCalc) return;
+      const b = latestBuyerCalc;
+      const name = document.getElementById("dealName").value.trim() || "M&A Target";
+      const pb = (b.paybackYears !== null && b.paybackYears <= 30) ? `${b.paybackYears.toFixed(1)}${t("years_unit")}` : ">30" + t("years_unit");
+      const dscrStr = Number.isFinite(b.dscr) ? `${b.dscr.toFixed(2)}x` : "∞";
+      const sDscrStr = Number.isFinite(b.stressDSCR) ? `${b.stressDSCR.toFixed(2)}x` : "∞";
+
+      const lines = [
+        `【${t("app_title")} - ${name}】`,
+        `・${t("b_res_ev")}: ${formatMoney(b.equityValue, b.cur)} (${b.multiple.toFixed(1)}x)`,
+        `・${t("m_row_inv")}: ${formatMoney(b.totalInvestment, b.cur)}`,
+        `・${t("b_res_equity")}: ${formatMoney(b.requiredEquity, b.cur)} / Loan: ${formatMoney(b.loanAmount, b.cur)}`,
+        `・${t("b_res_payback")}: ${pb} | ${t("b_res_roi")}: ${b.year1ROI.toFixed(1)}%`,
+        `・${t("b_res_cf_debt")}: ${formatMoney(b.netCFDuringLoan, b.cur)} | ${t("b_res_cf_free")}: ${formatMoney(b.netCFPostLoan, b.cur)}`,
+        `・${t("b_res_dscr")}: ${dscrStr}`,
+        `・${t("b_stress_title")} -> ${t("b_stress_dscr")} ${sDscrStr} / ${t("b_stress_cf")} ${formatMoney(b.stressNetCF, b.cur)}`,
+        `URL: ${window.location.href}`
+      ];
+      copyTextToClipboard(lines.join("\n"));
+    }
+
+    function copySellerSummary() {
+      if (!latestSellerCalc) return;
+      const s = latestSellerCalc;
+      const name = document.getElementById("dealName").value.trim() || "M&A Exit";
+      const lines = [
+        `【${t("app_title")} - ${name}】`,
+        `・${t("s_lbl_price")}: ${formatMoney(s.askPrice, s.cur)} (${s.impliedMult.toFixed(2)}x)`,
+        `・${t("s_res_fee")}: -${formatMoney(s.brokerFee, s.cur)}`,
+        `・${t("s_res_debt")}: -${formatMoney(s.debtRepay, s.cur)}`,
+        `・${t("s_res_tax")}: -${formatMoney(s.capGainTax, s.cur)}`,
+        `・${t("s_res_net")}: ${formatMoney(s.netProceeds, s.cur)} (${s.netRatio.toFixed(1)}%)`,
+        `URL: ${window.location.href}`
+      ];
+      copyTextToClipboard(lines.join("\n"));
+    }
+
+    // =========================================================================
+    // 8. SAVED DEALS, SIDE-BY-SIDE COMPARISON MATRIX & JSON EXPORT/IMPORT
+    // =========================================================================
+    function saveCurrentDeal() {
+      if (!latestBuyerCalc) return;
+      const b = latestBuyerCalc;
+      const name = document.getElementById("dealName").value.trim() || `Deal #${savedDeals.length + 1}`;
+      const dealObj = {
+        id: Date.now().toString(),
+        name,
+        cur: b.cur,
+        unit: document.getElementById("unitSelect").value,
+        inputs: {
+          bProfit: getNum("bProfit"),
+          bMultiple: getNum("bMultiple"),
+          bNetDebt: getNum("bNetDebt"),
+          bInitCost: getNum("bInitCost"),
+          bWorkingCap: getNum("bWorkingCap"),
+          bDepr: getNum("bDepr"),
+          bCapex: getNum("bCapex"),
+          bTaxRate: getNum("bTaxRate"),
+          bLoanAmount: getNum("bLoanAmount"),
+          bInterestRate: getNum("bInterestRate"),
+          bLoanYears: getNum("bLoanYears")
+        },
+        metrics: {
+          equityValue: b.equityValue,
+          totalInvestment: b.totalInvestment,
+          paybackYears: b.paybackYears,
+          dscr: Number.isFinite(b.dscr) ? b.dscr : 999,
+          year1ROI: b.year1ROI,
+          netCFDuringLoan: b.netCFDuringLoan,
+          netCFPostLoan: b.netCFPostLoan,
+          stressDSCR: Number.isFinite(b.stressDSCR) ? b.stressDSCR : 999
+        }
+      };
+      savedDeals.unshift(dealObj);
+      localStorage.setItem(STORAGE_KEY_DEALS, JSON.stringify(savedDeals));
+      renderSavedDeals();
+      showToast(t("toast_saved"));
+    }
+
+    function loadDeal(id) {
+      const deal = savedDeals.find(d => d.id === id);
+      if (!deal) return;
+      document.getElementById("dealName").value = deal.name;
+      document.getElementById("currencySelect").value = deal.cur;
+      document.getElementById("unitSelect").value = deal.unit;
+      Object.keys(deal.inputs).forEach(k => {
+        const el = document.getElementById(k);
+        if (el) el.value = deal.inputs[k];
+      });
+      switchMode("buyer");
+      onInputChanged();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(t("toast_loaded"));
+    }
+
+    function deleteDeal(id) {
+      savedDeals = savedDeals.filter(d => d.id !== id);
+      localStorage.setItem(STORAGE_KEY_DEALS, JSON.stringify(savedDeals));
+      renderSavedDeals();
+      showToast(t("toast_deleted"));
+    }
+
+    function switchSavedView(view) {
+      currentSavedView = view;
+      document.getElementById("savedListView").style.display = view === "list" ? "block" : "none";
+      document.getElementById("savedMatrixView").style.display = view === "matrix" ? "block" : "none";
+      document.getElementById("viewListBtn").classList.toggle("active", view === "list");
+      document.getElementById("viewMatrixBtn").classList.toggle("active", view === "matrix");
+    }
+
+    function renderSavedDeals() {
+      document.getElementById("savedCountBadge").textContent = savedDeals.length;
+      const listEl = document.getElementById("savedListView");
+      const matrixEl = document.getElementById("matrixTableContainer");
+
+      if (savedDeals.length === 0) {
+        listEl.innerHTML = `<p style="font-size:13px; color:#64748b; padding:12px 0;">${t("saved_empty")}</p>`;
+        matrixEl.innerHTML = `<p style="font-size:13px; color:#64748b; padding:12px;">${t("saved_empty")}</p>`;
+        return;
+      }
+
+      // Render List View
+      listEl.innerHTML = savedDeals.map(d => {
+        const m = d.metrics;
+        const pb = (m.paybackYears !== null && m.paybackYears <= 30) ? `${m.paybackYears.toFixed(1)}${t("years_unit")}` : ">30" + t("years_unit");
+        const dscrStr = m.dscr >= 999 ? "∞" : `${m.dscr.toFixed(2)}x`;
+        return `
+          <div class="deal-card">
+            <div class="deal-card-top">
+              <div class="deal-card-name">${escapeHtml(d.name)}</div>
+              <span class="badge badge-ok">DSCR: ${dscrStr}</span>
+            </div>
+            <div class="deal-card-meta maskable">
+              ${t("m_row_ev")}: <strong>${formatMoney(m.equityValue, d.cur)}</strong> |
+              ${t("m_row_inv")}: <strong>${formatMoney(m.totalInvestment, d.cur)}</strong> |
+              ${t("m_row_payback")}: <strong>${pb}</strong> |
+              ROI: <strong>${m.year1ROI.toFixed(1)}%</strong>
+            </div>
+            <div class="deal-card-actions">
+              <button type="button" class="btn-secondary" style="min-height:44px; font-size:13px;" onclick="loadDeal('${d.id}')">${t("btn_load_deal")}</button>
+              <button type="button" class="btn-danger-outline" onclick="deleteDeal('${d.id}')">${t("btn_del_deal")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Determine Best Indicators for Matrix Highlighting
+      const validPaybacks = savedDeals.map(d => d.metrics.paybackYears).filter(v => v !== null && v > 0);
+      const bestPayback = validPaybacks.length ? Math.min(...validPaybacks) : null;
+      const bestDSCR = Math.max(...savedDeals.map(d => d.metrics.dscr));
+      const bestROI = Math.max(...savedDeals.map(d => d.metrics.year1ROI));
+
+      const headers = savedDeals.map(d => `<th>${escapeHtml(d.name)}</th>`).join("");
+      const rowEV = savedDeals.map(d => `<td class="maskable">${formatMoney(d.metrics.equityValue, d.cur)}</td>`).join("");
+      const rowInv = savedDeals.map(d => `<td class="maskable">${formatMoney(d.metrics.totalInvestment, d.cur)}</td>`).join("");
+
+      const rowPB = savedDeals.map(d => {
+        const v = d.metrics.paybackYears;
+        const isBest = (bestPayback !== null && v !== null && Math.abs(v - bestPayback) < 0.01);
+        const txt = (v !== null && v <= 30) ? `${v.toFixed(1)}${t("years_unit")}` : ">30" + t("years_unit");
+        return `<td class="${isBest ? "best-cell" : ""}">${isBest ? "👑 " : ""}${txt}</td>`;
+      }).join("");
+
+      const rowDSCR = savedDeals.map(d => {
+        const v = d.metrics.dscr;
+        const isBest = (Math.abs(v - bestDSCR) < 0.001 && v > 0);
+        const txt = v >= 999 ? "∞" : `${v.toFixed(2)}x`;
+        return `<td class="${isBest ? "best-cell" : ""}">${isBest ? "👑 " : ""}${txt}</td>`;
+      }).join("");
+
+      const rowROI = savedDeals.map(d => {
+        const v = d.metrics.year1ROI;
+        const isBest = (Math.abs(v - bestROI) < 0.01 && v > 0);
+        return `<td class="${isBest ? "best-cell" : ""}">${isBest ? "👑 " : ""}${v.toFixed(1)}%</td>`;
+      }).join("");
+
+      const rowCFDebt = savedDeals.map(d => `<td class="maskable">${formatMoney(d.metrics.netCFDuringLoan, d.cur)}</td>`).join("");
+      const rowCFFree = savedDeals.map(d => `<td class="maskable">${formatMoney(d.metrics.netCFPostLoan, d.cur)}</td>`).join("");
+      const rowStress = savedDeals.map(d => {
+        const v = d.metrics.stressDSCR;
+        return `<td>${v >= 999 ? "∞" : v.toFixed(2) + "x"}</td>`;
+      }).join("");
+
+      matrixEl.innerHTML = `
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>${t("m_th_metric")}</th>
+              ${headers}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>${t("m_row_ev")}</td>${rowEV}</tr>
+            <tr><td>${t("m_row_inv")}</td>${rowInv}</tr>
+            <tr><td>${t("m_row_payback")}</td>${rowPB}</tr>
+            <tr><td>${t("m_row_dscr")}</td>${rowDSCR}</tr>
+            <tr><td>${t("m_row_roi")}</td>${rowROI}</tr>
+            <tr><td>${t("m_row_cf_debt")}</td>${rowCFDebt}</tr>
+            <tr><td>${t("m_row_cf_free")}</td>${rowCFFree}</tr>
+            <tr><td>${t("m_row_stress_dscr")}</td>${rowStress}</tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function exportDealsJSON() {
+      const payload = JSON.stringify({ version: "v2", exportedAt: new Date().toISOString(), deals: savedDeals }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ma-deals-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(t("toast_exported"));
+    }
+
+    function importDealsJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.deals) ? parsed.deals : null);
+          if (!list) throw new Error("Invalid");
+          savedDeals = list;
+          localStorage.setItem(STORAGE_KEY_DEALS, JSON.stringify(savedDeals));
+          renderSavedDeals();
+          showToast(t("toast_imported"));
+        } catch (err) {
+          showToast(t("toast_import_err"));
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 9. LOCALSTORAGE PERSISTENCE & BOOTSTRAP
+    // =========================================================================
+    function saveStateToLocal() {
+      const state = {
+        mode: currentMode,
+        currency: document.getElementById("currencySelect").value,
+        unit: document.getElementById("unitSelect").value,
+        dealName: document.getElementById("dealName").value,
+        fields: {}
+      };
+      [
+        "bProfit", "bMultiple", "bNetDebt", "bInitCost", "bWorkingCap",
+        "bDepr", "bCapex", "bTaxRate", "bLoanAmount", "bInterestRate", "bLoanYears",
+        "sAskPrice", "sProfit", "sDebtRepay", "sBrokerFeeRate", "sCostBasis", "sCapGainTaxRate"
+      ].forEach(id => {
+        state.fields[id] = document.getElementById(id).value;
+      });
+      localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+    }
+
+    function loadStateFromLocal() {
+      try {
+        const rawDeals = localStorage.getItem(STORAGE_KEY_DEALS);
+        if (rawDeals) savedDeals = JSON.parse(rawDeals) || [];
+      } catch (e) {
+        savedDeals = [];
+      }
+
+      try {
+        const rawState = localStorage.getItem(STORAGE_KEY_STATE);
+        if (rawState) {
+          const st = JSON.parse(rawState);
+          if (st.currency) document.getElementById("currencySelect").value = st.currency;
+          if (st.unit) document.getElementById("unitSelect").value = st.unit;
+          if (st.dealName) document.getElementById("dealName").value = st.dealName;
+          if (st.fields) {
+            Object.keys(st.fields).forEach(id => {
+              const el = document.getElementById(id);
+              if (el && st.fields[id] !== undefined) el.value = st.fields[id];
+            });
+          }
+          if (st.mode) currentMode = st.mode;
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadStateFromLocal();
+      const savedLang = localStorage.getItem(STORAGE_KEY_LANG) || "auto";
+      document.getElementById("langSelect").value = savedLang;
+      changeLanguage(savedLang);
+      switchMode(currentMode);
+    });
+  </script>
+</body>
+</html>
