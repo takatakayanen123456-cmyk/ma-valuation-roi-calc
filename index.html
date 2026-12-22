@@ -44,17 +44,14 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* AdSense Slot (Hidden before live ad code activation to comply with AdSense policy) */
+    /* AdSense Slot (display: block with no fixed min-height to prevent blank gaps during review) */
     .ad-slot {
-      display: none;
+      display: block;
       width: 100%;
       max-width: 960px;
-      margin: 16px auto;
+      margin: 12px auto;
       text-align: center;
       overflow: hidden;
-    }
-    .ad-slot.active {
-      display: block;
     }
 
     /* Top Disclaimer Bar */
@@ -783,8 +780,18 @@
     </div>
   </div>
 
-  <!-- AdSense Slot 1 (Hidden until live ad code is activated) -->
-  <div class="ad-slot" id="adSlotTop"></div>
+  <!-- AdSense Slot 1 (Live Responsive Ad Unit) -->
+  <div class="ad-slot" id="adSlotTop">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8713063737815422"
+         data-ad-slot="6346072913"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
 
   <main>
     <!-- Mode & Unit Controls -->
@@ -1106,8 +1113,18 @@
       </div>
     </section>
 
-    <!-- AdSense Slot 2 (Directly below saved comparison list, before SEO article) -->
-    <div class="ad-slot" id="adSlotMiddle"></div>
+    <!-- AdSense Slot 2 (Live Responsive Ad Unit directly below saved comparison list, before SEO article) -->
+    <div class="ad-slot" id="adSlotMiddle">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-8713063737815422"
+           data-ad-slot="8178029333"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
 
     <!-- SEO Article & FAQ Section (100% i18n linked) -->
     <article class="seo-section">
@@ -1897,7 +1914,10 @@
         privacy_link: "Política de Privacidad y Aviso Legal",
         footer_share: "Compartir esta herramienta",
         footer_disclaimer: "[Términos y Aviso Legal] Los resultados y gráficos son meramente informativos y no constituyen asesoramiento financiero, fiscal ni legal."
-      },
+      }
+    };
+// Remaining languages (pt, fr, de) merged into translations
+    Object.assign(translations, {
       pt: {
         top_disclaimer: "*Todos os cálculos (avaliação, DSCR, payback, gráficos) são estimativas baseadas nos dados inseridos e não garantem resultados futuros.",
         app_title: "Calculadora de Valuation M&A e ROI de Negócios v2",
@@ -2330,8 +2350,9 @@
         footer_share: "Dieses Tool teilen",
         footer_disclaimer: "[Nutzungsbedingungen & Haftungsausschluss] Alle Berechnungen und Diagramme dienen nur zur Information und ersetzen keine Steuer-, Rechts- oder Finanzberatung."
       }
-    };
-// =========================================================================
+    });
+
+    // =========================================================================
     // 2. STATE & INITIALIZATION
     // =========================================================================
     const STORAGE_KEY_STATE = "ma_sim_v2_state";
@@ -2494,7 +2515,6 @@
     function applyPreset(type) {
       if (!confirm(t("confirm_preset"))) return;
       const unit = parseFloat(document.getElementById("unitSelect").value) || 1;
-      // Base values defined in 10,000-unit scale, adjusted smoothly for current unit
       const scale = 10000 / unit;
       if (type === "retail") {
         document.getElementById("bProfit").value = Math.round(800 * scale);
@@ -2593,29 +2613,22 @@
       const interestRate = Math.max(0, getNum("bInterestRate"));
       const loanYears = Math.max(1, Math.round(getNum("bLoanYears") || 1));
 
-      // Valuation & Total Investment (v2 includes Working Capital)
       const enterpriseValue = profit * multiple;
       const equityValue = Math.max(0, enterpriseValue - netDebt);
       const totalInvestment = equityValue + initCost + workingCap;
       const requiredEquity = Math.max(0, totalInvestment - loanAmount);
 
-      // Operating Cash Flow (Debt Service Capacity)
       const taxAmount = Math.max(0, profit * taxRate);
       const afterTaxProfit = profit - taxAmount;
       const ocf = afterTaxProfit + depr - capex;
 
-      // Debt Service & Free Cash Flows
       const annualDebtService = calcAnnualDebtService(loanAmount, interestRate, loanYears);
       const netCFDuringLoan = ocf - annualDebtService;
       const netCFPostLoan = ocf;
 
-      // DSCR
       const dscr = annualDebtService > 0 ? (ocf / annualDebtService) : Infinity;
-
-      // Year 1 Cash ROI (Total Investment basis)
       const year1ROI = totalInvestment > 0 ? ((netCFDuringLoan / totalInvestment) * 100) : 0;
 
-      // Exact Payback Period simulation (year-by-year up to 30 yrs)
       let cumCF = 0;
       let paybackYears = null;
       const yearlySeries = [];
@@ -2629,7 +2642,6 @@
           paybackYears = (y - 1) + (needed / cfThisYear);
         }
       }
-      // If > 10 years, estimate remaining years using post-loan CF
       if (paybackYears === null && totalInvestment > 0) {
         let simCum = cumCF;
         for (let y = 11; y <= 30; y++) {
@@ -2644,7 +2656,6 @@
         }
       }
 
-      // Stress Test (-20% Profit, +2.0% Interest Rate)
       const stressProfit = profit * 0.8;
       const stressTax = Math.max(0, stressProfit * taxRate);
       const stressOCF = (stressProfit - stressTax) + depr - capex;
@@ -2661,7 +2672,6 @@
         stressNetCF, stressDSCR
       };
 
-      // Update UI
       document.getElementById("resBuyerEV").textContent = formatMoney(equityValue, cur);
       document.getElementById("resBuyerTotalInv").textContent =
         `${t("b_res_total_inv_prefix")}${formatMoney(totalInvestment, cur)}`;
@@ -2695,7 +2705,6 @@
         Number.isFinite(stressDSCR) ? `${stressDSCR.toFixed(2)}x` : "∞";
       document.getElementById("resStressCF").textContent = formatMoney(stressNetCF, cur);
 
-      // Breakdown Accordion
       document.getElementById("calcBreakdownBody").innerHTML = `
         <div class="breakdown-row"><span>${t("bd_profit")}</span><span class="maskable">${formatMoney(profit, cur)}</span></div>
         <div class="breakdown-row"><span>${t("bd_tax")}</span><span class="maskable">-${formatMoney(taxAmount, cur)}</span></div>
@@ -2706,7 +2715,6 @@
         <div class="breakdown-row"><span>${t("bd_net_cf")}</span><span class="maskable">${formatMoney(netCFDuringLoan, cur)}</span></div>
       `;
 
-      // Chart Badges & Pure SVG Chart
       const pbBadge = document.getElementById("chartPaybackBadge");
       if (paybackYears !== null && paybackYears <= 10) {
         pbBadge.className = "badge badge-ok";
@@ -2984,7 +2992,6 @@
         return;
       }
 
-      // Render List View
       listEl.innerHTML = savedDeals.map(d => {
         const m = d.metrics;
         const pb = (m.paybackYears !== null && m.paybackYears <= 30) ? `${m.paybackYears.toFixed(1)}${t("years_unit")}` : ">30" + t("years_unit");
@@ -3009,7 +3016,6 @@
         `;
       }).join("");
 
-      // Determine Best Indicators for Matrix Highlighting
       const validPaybacks = savedDeals.map(d => d.metrics.paybackYears).filter(v => v !== null && v > 0);
       const bestPayback = validPaybacks.length ? Math.min(...validPaybacks) : null;
       const bestDSCR = Math.max(...savedDeals.map(d => d.metrics.dscr));
